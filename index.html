@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陳玟萱 Wen-Hsuan Chen — Contemporary Dance Choreographer</title>
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif TC, Inter, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            charcoal: '#111115',
+            stageCard: '#15151A',
+            hairline: '#26262C',
+            parchment: '#F2EFE9',
+            mutedAsh: '#9E9A93',
+            amberGlow: '#D49A5A',
+            tungsten: '#E2B07E',
+          },
+          fontFamily: {
+            serifDisplay: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+            sansBody: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            heroSub: ['"Space Grotesk"', '"Inter"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Base Theatrical Dark Styling & Custom Scrollbar */
+    :root {
+      --cursor-x: 50vw;
+      --cursor-y: 35vh;
+    }
+
+    body {
+      background-color: #0A0A0C;
+      color: #F2EFE9;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      selection-background-color: rgba(212, 154, 90, 0.3);
+    }
+
+    ::selection {
+      background: rgba(212, 154, 90, 0.32);
+      color: #F2EFE9;
+    }
+
+    /* Ambient Tungsten Stage Spotlight Following Cursor */
+    .stage-spotlight {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(
+        680px circle at var(--cursor-x) var(--cursor-y),
+        rgba(212, 154, 90, 0.075),
+        rgba(226, 176, 126, 0.025) 35%,
+        transparent 70%
+      );
+      transition: background 0.15s ease-out;
+    }
+
+    /* Subtle Film Grain Overlay for Stage Atmosphere */
+    .grain-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stage Light Beam Animation */
+    @keyframes beamBreath {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scaleY(1) rotate(-14deg);
+      }
+      50% {
+        opacity: 0.72;
+        transform: scaleY(1.04) rotate(-12.5deg);
+      }
+    }
+
+    .hero-beam {
+      animation: beamBreath 9s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #26262C;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D49A5A;
+    }
+
+    /* Modal Backdrop Blur */
+    .modal-backdrop {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased relative">
+
+  <!-- Ambient Stage Spotlight & Grain -->
+  <div class="stage-spotlight" id="stageSpotlight"></div>
+  <div class="grain-overlay"></div>
+
+  <!-- Fixed Minimal Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-hairline/80 bg-obsidian/85 backdrop-blur-md transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Artist Brand Name -->
+      <a href="#top" class="group flex items-baseline gap-2.5 focus:outline-none">
+        <span class="font-serifDisplay text-lg sm:text-xl tracking-[0.14em] text-parchment font-medium group-hover:text-tungsten transition-colors">
+          WEN-HSUAN CHEN
+        </span>
+        <span class="font-serifDisplay text-sm sm:text-base tracking-[0.2em] text-amberGlow/90">
+          陳玟萱
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links + Language Toggle -->
+      <div class="flex items-center gap-4 sm:gap-8">
+        <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-mutedAsh">
+          <a href="#bio" class="hover:text-parchment transition-colors py-2" data-i18n="nav_bio">關於我 Bio</a>
+          <a href="#works" class="hover:text-parchment transition-colors py-2" data-i18n="nav_works">作品集 Works</a>
+          <a href="#cv" class="hover:text-parchment transition-colors py-2" data-i18n="nav_cv">經歷 CV</a>
+          <a href="#press" class="hover:text-parchment transition-colors py-2" data-i18n="nav_press">媒體報導 Press</a>
+          <a href="#contact" class="hover:text-parchment transition-colors py-2" data-i18n="nav_contact">聯絡 Contact</a>
+        </nav>
+
+        <!-- Bilingual Toggle Button -->
+        <button
+          id="langToggleBtn"
+          onclick="toggleLanguage()"
+          aria-label="Switch Language"
+          class="px-3.5 py-1.5 rounded-full border border-hairline hover:border-amberGlow/70 bg-charcoal/90 text-xs tracking-[0.15em] text-parchment flex items-center gap-1.5 transition-all duration-300 shadow-sm cursor-pointer"
+        >
+          <span id="langLabelZh" class="text-amberGlow font-medium">中</span>
+          <span class="text-hairline">/</span>
+          <span id="langLabelEn" class="text-mutedAsh">EN</span>
+        </button>
+
+        <!-- Content Editor Drawer Trigger -->
+        <button
+          onclick="openContentEditor()"
+          aria-label="Edit Content"
+          class="px-3 py-1.5 rounded-full border border-hairline hover:border-amberGlow/70 bg-stageCard/90 text-xs tracking-[0.12em] text-parchment hover:text-tungsten flex items-center gap-1.5 transition-all duration-300 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-amberGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span class="hidden sm:inline" data-i18n="nav_edit">編輯內文</span>
+        </button>
+
+        <!-- Photo Uploader Drawer Trigger -->
+        <button
+          onclick="openPhotoManager()"
+          aria-label="Manage Photos"
+          class="px-3 py-1.5 rounded-full border border-amberGlow/45 bg-amberGlow/10 hover:bg-amberGlow/20 text-xs tracking-[0.12em] text-tungsten flex items-center gap-1.5 transition-all duration-300 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline" data-i18n="nav_photos">上傳照片</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2 rounded-lg text-parchment hover:text-amberGlow focus:outline-none"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="mobileMenuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-charcoal/95 px-6 py-5 space-y-3">
+      <a href="#bio" onclick="closeMobileMenu()" class="block py-2 text-sm tracking-[0.16em] text-parchment hover:text-amberGlow" data-i18n="nav_bio">關於我 Bio</a>
+      <a href="#works" onclick="closeMobileMenu()" class="block py-2 text-sm tracking-[0.16em] text-parchment hover:text-amberGlow" data-i18n="nav_works">作品集 Works</a>
+      <a href="#cv" onclick="closeMobileMenu()" class="block py-2 text-sm tracking-[0.16em] text-parchment hover:text-amberGlow" data-i18n="nav_cv">創作經歷 CV</a>
+      <a href="#press" onclick="closeMobileMenu()" class="block py-2 text-sm tracking-[0.16em] text-parchment hover:text-amberGlow" data-i18n="nav_press">媒體報導 Press</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block py-2 text-sm tracking-[0.16em] text-parchment hover:text-amberGlow" data-i18n="nav_contact">聯絡 Contact</a>
+      <button onclick="closeMobileMenu(); openContentEditor();" class="w-full text-left py-2 text-sm tracking-[0.16em] text-tungsten" data-i18n="nav_edit_full">編輯網站內文 Edit Content</button>
+      <button onclick="closeMobileMenu(); openPhotoManager();" class="w-full text-left py-2 text-sm tracking-[0.16em] text-amberGlow" data-i18n="nav_photos_full">上傳／管理網站照片 Upload Photos</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden border-b border-hairline/70">
+      <!-- Atmospheric Stage Light Beam SVG / CSS Composition -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden flex justify-center">
+        <!-- Overhead Tungsten Beam -->
+        <div class="hero-beam absolute -top-24 right-[8%] sm:right-[16%] w-[320px] sm:w-[540px] h-[125vh] bg-gradient-to-b from-amberGlow/20 via-tungsten/5 to-transparent blur-2xl"></div>
+        <!-- Subtle Stage Floor Ellipse Reflection -->
+        <div class="absolute bottom-[-8%] right-[6%] sm:right-[14%] w-[360px] sm:w-[620px] h-[180px] rounded-full bg-amberGlow/10 blur-3xl"></div>
+        <!-- Minimal Architectural Stage Grid SVG -->
+        <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="beamLine" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#E2B07E" stop-opacity="0.45" />
+              <stop offset="65%" stop-color="#D49A5A" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1="78%" y1="0" x2="58%" y2="100%" stroke="url(#beamLine)" stroke-width="1" />
+          <line x1="86%" y1="0" x2="94%" y2="100%" stroke="url(#beamLine)" stroke-width="1" />
+          <circle cx="76%" cy="76%" r="160" fill="none" stroke="#D49A5A" stroke-opacity="0.12" stroke-width="0.75" />
+          <circle cx="76%" cy="76%" r="240" fill="none" stroke="#F2EFE9" stroke-opacity="0.06" stroke-width="0.5" stroke-dasharray="4 6" />
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full relative z-10">
+        <div class="max-w-3xl">
+          <!-- Eyebrow Tag -->
+          <div class="inline-flex items-center gap-3 mb-6">
+            <span class="w-8 h-[1px] bg-amberGlow"></span>
+            <span class="text-xs sm:text-sm tracking-[0.22em] uppercase text-tungsten font-normal" data-i18n="hero_role">
+              獨立藝術玩家 ・ 舞蹈編創 ・ 自由表演藝術工作者
+            </span>
+          </div>
+
+          <!-- Artist Name Display -->
+          <h1 class="font-serifDisplay font-normal tracking-wide text-parchment leading-[1.12] mb-6">
+            <span class="block text-5xl sm:text-7xl md:text-8xl tracking-[0.06em]" data-i18n="hero_name_primary">
+              陳玟萱
+            </span>
+            <span class="block font-heroSub not-italic font-light text-xl sm:text-3xl md:text-4xl text-mutedAsh/90 mt-2.5 tracking-[0.22em] uppercase" data-i18n="hero_name_secondary">
+              Wen-Hsuan Chen
+            </span>
+          </h1>
+
+          <!-- Artistic Statement Quote -->
+          <blockquote class="relative pl-5 sm:pl-6 border-l border-amberGlow/70 my-8 sm:my-10 max-w-2xl">
+            <p class="font-serifDisplay text-lg sm:text-2xl text-parchment/95 leading-relaxed tracking-wide" data-i18n="hero_quote">
+              「相信藝術不只是呈現，而是行動的開始；透過身體作為載體，提出對社會的提問與回應。」
+            </p>
+          </blockquote>
+
+          <!-- Hero Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#works"
+              class="px-7 py-3.5 rounded-full bg-amberGlow text-obsidian font-medium text-xs sm:text-sm tracking-[0.16em] uppercase hover:bg-tungsten transition-all duration-300 shadow-[0_0_25px_rgba(212,154,90,0.28)]"
+              data-i18n="hero_cta_works"
+            >
+              探索創作作品 Explore Works
+            </a>
+            <a
+              href="#cv"
+              class="px-7 py-3.5 rounded-full border border-hairline hover:border-parchment/50 bg-charcoal/70 text-parchment text-xs sm:text-sm tracking-[0.16em] uppercase transition-all duration-300"
+              data-i18n="hero_cta_cv"
+            >
+              檢視完整經歷 View CV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <div class="hidden sm:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 text-mutedAsh/60">
+        <span class="text-[10px] tracking-[0.28em] uppercase">Scroll</span>
+        <div class="w-[1px] h-8 bg-gradient-to-b from-amberGlow/70 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT / BIO SECTION -->
+    <section id="bio" class="py-24 sm:py-32 border-b border-hairline/70 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Left Column: Section Heading & Stage Visual Frame -->
+          <div class="lg:col-span-5 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs tracking-[0.24em] text-amberGlow uppercase">01 / BIOGRAPHY</span>
+              <span class="h-[1px] flex-1 bg-hairline"></span>
+            </div>
+            <h2 class="font-serifDisplay text-3xl sm:text-4xl text-parchment tracking-wide mb-8" data-i18n="bio_heading">
+              關於我
+            </h2>
+
+            <!-- Editorial Atmospheric Portrait Frame -->
+            <div class="relative rounded-2xl overflow-hidden border border-hairline bg-stageCard p-5 sm:p-6 shadow-2xl group">
+              <!-- Subtle Corner Spotlight -->
+              <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-amberGlow/20 blur-2xl pointer-events-none"></div>
+              <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-amberGlow/20 pointer-events-none z-10"></div>
+              
+              <!-- Artist Studio Portrait Image -->
+              <div class="aspect-[3/4] rounded-xl bg-obsidian/90 border border-hairline/80 relative overflow-hidden mb-6 shadow-inner">
+                <img
+                  id="artistPortraitImg"
+                  src="https://placehold.co/600x800/15151A/E2B07E?text=Wen-Hsuan+Chen%0A%E9%99%B3%E7%8E%9F%E8%90%B1"
+                  alt="陳玟萱 Wen-Hsuan Chen 個人形象照"
+                  class="w-full h-full object-cover object-top filter contrast-[1.03] brightness-[0.95] group-hover:scale-[1.02] transition-transform duration-700"
+                />
+                <!-- Subtle Theatrical Vignette Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-obsidian/15 pointer-events-none"></div>
+                
+                <!-- Direct Upload Overlay Button on Portrait -->
+                <label class="absolute top-3.5 right-3.5 z-20 px-3.5 py-1.5 rounded-full bg-obsidian/85 hover:bg-amberGlow text-parchment hover:text-obsidian border border-amberGlow/60 text-[11px] tracking-[0.12em] backdrop-blur-md flex items-center gap-1.5 cursor-pointer transition-all shadow-lg">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span data-i18n="upload_portrait_btn">更換個人照</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
+                </label>
+
+                <div class="absolute bottom-3.5 left-4 right-4 flex justify-between items-center text-[11px] tracking-[0.18em] text-parchment/90 uppercase">
+                  <span>Linkou / Hualien, TW</span>
+                  <span class="text-tungsten">CN D Camping Paris ’24</span>
+                </div>
+              </div>
+
+              <!-- Quick Academic & Residency Highlights -->
+              <div class="space-y-3 text-xs sm:text-sm text-mutedAsh">
+                <div class="flex justify-between py-2 border-b border-hairline/70">
+                  <span class="text-parchment/80" data-i18n="bio_fact_1_label">學歷背景</span>
+                  <span class="text-right text-parchment" data-i18n="bio_fact_1_val">臺北市立大學舞蹈學系碩士班</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-hairline/70">
+                  <span class="text-parchment/80" data-i18n="bio_fact_2_label">國際駐節</span>
+                  <span class="text-right text-parchment">2024 Camping Paris (CN D)</span>
+                </div>
+                <div class="flex justify-between py-2">
+                  <span class="text-parchment/80" data-i18n="bio_fact_3_label">創作領域</span>
+                  <span class="text-right text-parchment" data-i18n="bio_fact_3_val">當代編舞、行為藝術創作、肢體實驗劇場</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Narrative Bio & Core Research Keywords -->
+          <div class="lg:col-span-7 reveal space-y-7 lg:pt-12">
+            <p class="text-base sm:text-lg text-parchment/95 leading-[1.95] font-light" data-i18n="bio_p1">
+              現就讀於臺北市立大學舞蹈學系碩士班表演創作組（2018–2022 臺北市立大學舞蹈學系學士，主修編舞）。林口／花蓮人，現為自由表演藝術工作者。
+            </p>
+
+            <p class="text-base sm:text-lg text-mutedAsh leading-[1.95] font-light" data-i18n="bio_p2">
+              曾與許多傑出的藝術家與團體合作，如許芳宜、董怡芬、長弓舞蹈劇場、三十舞蹈劇場、創造焦點、李秀芬、郭爵愷、嚴婕瑄等，涉足當代舞、跨領域展演與實驗性影像等多元形式；2024年亦以駐節微型藝術家身份參與由法國國家編舞中心（CND）舉辦的 Camping Paris。
+            </p>
+
+            <p class="text-base sm:text-lg text-mutedAsh leading-[1.95] font-light" data-i18n="bio_p3">
+              自身創作長期關注「自我認同」、「兒童性暴力」、「身體與記憶」等議題，期望透過身體作為載體，提出對社會的提問與回應。相信藝術不只是呈現，而是行動的開始，期待作品能夠像種子般播種於人們心中，經由觀者的感知與對話發芽茁壯，最終開出理解、修復與改變的花朵。
+            </p>
+
+            <!-- Core Research Keywords Pills -->
+            <div class="pt-4">
+              <div class="text-xs tracking-[0.2em] uppercase text-amberGlow mb-4" data-i18n="bio_keywords_title">
+                核心創作命題 / Core Research Themes
+              </div>
+              <div class="flex flex-wrap gap-2.5" id="bioKeywordsContainer">
+                <!-- Rendered dynamically by JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED WORKS SECTION -->
+    <section id="works" class="py-24 sm:py-32 border-b border-hairline/70 bg-charcoal/40 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Section Header & Filter Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs tracking-[0.24em] text-amberGlow uppercase">02 / CHOREOGRAPHY</span>
+              <span class="h-[1px] w-16 bg-hairline"></span>
+            </div>
+            <h2 class="font-serifDisplay text-3xl sm:text-4xl text-parchment tracking-wide" data-i18n="works_heading">
+              精選創作作品集
+            </h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="workFilters">
+            <button onclick="filterWorks('all')" data-filter="all" class="work-filter-btn active px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-amberGlow bg-amberGlow/15 text-tungsten transition-all cursor-pointer" data-i18n="filter_all">
+              全部作品 All
+            </button>
+            <button onclick="filterWorks('solo')" data-filter="solo" class="work-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-hairline bg-stageCard text-mutedAsh hover:text-parchment transition-all cursor-pointer" data-i18n="filter_solo">
+              獨舞與個人編創 Solo & Core
+            </button>
+            <button onclick="filterWorks('collab')" data-filter="collab" class="work-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-hairline bg-stageCard text-mutedAsh hover:text-parchment transition-all cursor-pointer" data-i18n="filter_collab">
+              國際共創與實驗 Collab & Tech
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Work Spotlight Card (The Table Between Times) -->
+        <div id="featuredWorkContainer" class="mb-12 reveal">
+          <!-- Populated dynamically via JS for seamless bilingual support -->
+        </div>
+
+        <!-- Works Grid -->
+        <div id="worksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CURRICULUM VITAE (CV) SECTION -->
+    <section id="cv" class="py-24 sm:py-32 border-b border-hairline/70 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs tracking-[0.24em] text-amberGlow uppercase">03 / CHOREOGRAPHIC ARCHIVE</span>
+              <span class="h-[1px] w-16 bg-hairline"></span>
+            </div>
+            <h2 class="font-serifDisplay text-3xl sm:text-4xl text-parchment tracking-wide" data-i18n="cv_heading">
+              創作經歷
+            </h2>
+          </div>
+
+          <div class="text-xs tracking-[0.18em] uppercase text-mutedAsh" data-i18n="cv_subtitle">
+            Choreographic Works & Presentations (2023–2026)
+          </div>
+        </div>
+
+        <!-- CV Timeline List Container -->
+        <div id="cvContainer" class="space-y-12 reveal">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5 PRESS & MEDIA SECTION -->
+    <section id="press" class="py-24 sm:py-32 border-b border-hairline/70 bg-charcoal/30 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs tracking-[0.24em] text-amberGlow uppercase">03.5 / PRESS &amp; MEDIA</span>
+              <span class="h-[1px] w-16 bg-hairline"></span>
+            </div>
+            <h2 class="font-serifDisplay text-3xl sm:text-4xl text-parchment tracking-wide" data-i18n="press_heading">
+              媒體報導
+            </h2>
+          </div>
+
+          <div class="text-xs tracking-[0.18em] uppercase text-mutedAsh" data-i18n="press_subtitle">
+            Selected Interviews &amp; Features
+          </div>
+        </div>
+
+        <div id="pressContainer" class="grid grid-cols-1 gap-6 reveal">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOCIAL LINKS & CONTACT SECTION -->
+    <section id="contact" class="py-24 sm:py-32 relative overflow-hidden">
+      <!-- Subtle Floor Spotlight Glow -->
+      <div class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[540px] h-[220px] bg-amberGlow/10 blur-3xl rounded-full"></div>
+
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left: Contact & Curator Press Kit Tools -->
+          <div class="lg:col-span-6 reveal space-y-6">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs tracking-[0.24em] text-amberGlow uppercase">04 / CONNECT & INQUIRIES</span>
+              <span class="h-[1px] w-16 bg-hairline"></span>
+            </div>
+            <h2 class="font-serifDisplay text-3xl sm:text-4xl text-parchment tracking-wide" data-i18n="contact_heading">
+              聯絡與演出邀約
+            </h2>
+            <p class="text-sm sm:text-base text-mutedAsh leading-relaxed max-w-lg" data-i18n="contact_desc">
+              歡迎藝術節策展、演出巡演邀約、編創委託、跨領域合作或工作坊交流。亦提供策展人與媒體一鍵複製中英文藝術家簡介。
+            </p>
+
+            <!-- Social & Direct Links Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              <a id="contactEmailLink" href="mailto:vivi50332123@gmail.com" class="group p-4 rounded-xl border border-hairline bg-stageCard hover:border-amberGlow/60 transition-all flex items-center justify-between">
+                <div class="min-w-0 pr-2">
+                  <div class="text-[11px] tracking-[0.18em] uppercase text-mutedAsh">Email</div>
+                  <div id="contactEmailDisplay" class="text-sm text-parchment mt-0.5 group-hover:text-tungsten transition-colors truncate">vivi50332123@gmail.com</div>
+                </div>
+                <span class="text-mutedAsh group-hover:text-amberGlow transition-colors shrink-0">↗</span>
+              </a>
+
+              <a id="contactIgLink" href="https://www.instagram.com/wenxuan20731/" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-hairline bg-stageCard hover:border-amberGlow/60 transition-all flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] tracking-[0.18em] uppercase text-mutedAsh">Instagram</div>
+                  <div id="contactIgDisplay" class="text-sm text-parchment mt-0.5 group-hover:text-tungsten transition-colors">@wenxuan20731</div>
+                </div>
+                <span class="text-mutedAsh group-hover:text-amberGlow transition-colors">↗</span>
+              </a>
+
+              <!-- Copy Email Quick Action -->
+              <button onclick="copyArtistEmail()" class="group p-4 rounded-xl border border-hairline bg-stageCard hover:border-amberGlow/60 transition-all flex items-center justify-between text-left cursor-pointer">
+                <div>
+                  <div class="text-[11px] tracking-[0.18em] uppercase text-mutedAsh" data-i18n="copy_email_tag">Direct Mail</div>
+                  <div class="text-sm text-parchment mt-0.5 group-hover:text-tungsten transition-colors" data-i18n="copy_email_btn">複製聯絡信箱 Copy Email</div>
+                </div>
+                <svg class="w-4 h-4 text-mutedAsh group-hover:text-amberGlow transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+
+              <!-- One-Click Copy Artist Bio Utility Button -->
+              <button onclick="copyArtistBio()" class="group p-4 rounded-xl border border-amberGlow/40 bg-amberGlow/10 hover:bg-amberGlow/20 transition-all flex items-center justify-between text-left cursor-pointer">
+                <div>
+                  <div class="text-[11px] tracking-[0.18em] uppercase text-amberGlow" data-i18n="copy_bio_tag">Curator Utility</div>
+                  <div id="copyBioText" class="text-sm text-parchment mt-0.5 font-medium" data-i18n="copy_bio_btn">複製藝術家簡介 Copy Bio</div>
+                </div>
+                <svg class="w-4 h-4 text-amberGlow shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Collaboration Inquiry Form -->
+          <div class="lg:col-span-6 reveal">
+            <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="rounded-2xl border border-hairline bg-stageCard/90 p-6 sm:p-8 space-y-5 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-hairline pb-4">
+                <h3 class="font-serifDisplay text-xl sm:text-2xl text-parchment" data-i18n="form_title">
+                  合作與邀約訊息 / Collaboration Inquiry
+                </h3>
+                <span class="w-2 h-2 rounded-full bg-amberGlow animate-pulse"></span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs tracking-[0.12em] text-mutedAsh mb-2" data-i18n="form_name">姓名 / 單位 Name & Org</label>
+                  <input type="text" required placeholder="e.g. Taipei Arts Festival" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-hairline text-sm text-parchment placeholder-mutedAsh/40 focus:outline-none focus:border-amberGlow transition-colors" />
+                </div>
+                <div>
+                  <label class="block text-xs tracking-[0.12em] text-mutedAsh mb-2" data-i18n="form_email">聯絡信箱 Email</label>
+                  <input type="email" required placeholder="curator@festival.org" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-hairline text-sm text-parchment placeholder-mutedAsh/40 focus:outline-none focus:border-amberGlow transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs tracking-[0.12em] text-mutedAsh mb-2" data-i18n="form_type">合作類型 Inquiry Type</label>
+                <select id="inquiryTypeSelect" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-hairline text-sm text-parchment focus:outline-none focus:border-amberGlow transition-colors">
+                  <!-- Options populated dynamically by language -->
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs tracking-[0.12em] text-mutedAsh mb-2" data-i18n="form_msg">訊息內容 Message</label>
+                <textarea rows="3" required placeholder="..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-hairline text-sm text-parchment placeholder-mutedAsh/40 focus:outline-none focus:border-amberGlow transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-full bg-amberGlow hover:bg-tungsten text-obsidian font-medium text-xs sm:text-sm tracking-[0.18em] uppercase transition-all duration-300 cursor-pointer" data-i18n="form_submit">
+                發送合作邀約 Send Inquiry
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Theatrical Footer -->
+  <footer class="border-t border-hairline/80 bg-obsidian py-10 relative z-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedAsh tracking-[0.14em]">
+      <div>
+        © 2026 WEN-HSUAN CHEN 陳玟萱. <span data-i18n="footer_rights">All Rights Reserved.</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#top" class="hover:text-amberGlow transition-colors uppercase">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Work Detail / Choreographic Notes Modal -->
+  <div id="workModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 modal-backdrop" onclick="closeWorkModalOnBackdrop(event)">
+    <div class="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl border border-hairline bg-charcoal p-6 sm:p-10 shadow-[0_0_60px_rgba(0,0,0,0.85)]">
+      <!-- Close Button -->
+      <button onclick="closeWorkModal()" aria-label="Close modal" class="sticky top-0 float-right ml-4 p-2 rounded-full border border-hairline bg-stageCard text-mutedAsh hover:text-parchment hover:border-amberGlow transition-colors cursor-pointer z-20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Dynamic Content -->
+      <div id="workModalContent" class="clear-both pt-2">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Manager Modal (For Uploading Local JPG/PNG Photos Directly in Browser) -->
+  <div id="photoManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 modal-backdrop" onclick="closePhotoManagerOnBackdrop(event)">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-amberGlow/50 bg-charcoal p-6 sm:p-8 shadow-[0_0_60px_rgba(0,0,0,0.9)]">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+        <div>
+          <div class="text-[11px] tracking-[0.22em] uppercase text-amberGlow mb-1">LOCAL ASSET MANAGER</div>
+          <h3 class="font-serifDisplay text-2xl text-parchment" data-i18n="pm_title">
+            上傳與管理網站照片 / Upload Local Photos
+          </h3>
+        </div>
+        <button onclick="closePhotoManager()" aria-label="Close photo manager" class="p-2 rounded-full border border-hairline bg-stageCard text-mutedAsh hover:text-parchment hover:border-amberGlow transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-mutedAsh leading-relaxed mt-4 mb-6" data-i18n="pm_desc">
+        因網頁預覽無法直接讀取電腦本機資料夾路徑，請在此直接點選您電腦中的 JPG/PNG 檔案。上傳後照片將即時顯示並自動儲存在此瀏覽器中。
+      </p>
+
+      <div id="photoManagerSlots" class="space-y-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+        <button onclick="clearAllCustomPhotos()" class="px-4 py-2 rounded-full border border-hairline hover:border-red-400/60 text-xs text-mutedAsh hover:text-red-300 transition-colors cursor-pointer" data-i18n="pm_reset">
+          重設所有照片 Reset Photos
+        </button>
+        <button onclick="closePhotoManager()" class="px-6 py-2.5 rounded-full bg-amberGlow text-obsidian font-medium text-xs tracking-[0.14em] uppercase hover:bg-tungsten transition-colors cursor-pointer" data-i18n="pm_done">
+          完成 Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Content Editor Modal (Edit Bio, Works, CV & Contact Without Touching Code) -->
+  <div id="contentEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 modal-backdrop" onclick="closeContentEditorOnBackdrop(event)">
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-amberGlow/50 bg-charcoal p-6 sm:p-8 shadow-[0_0_70px_rgba(0,0,0,0.92)]">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-hairline">
+        <div>
+          <div class="text-[11px] tracking-[0.22em] uppercase text-amberGlow mb-1">VISUAL TEXT EDITOR</div>
+          <h3 class="font-serifDisplay text-2xl sm:text-3xl text-parchment" data-i18n="ed_title">
+            線上內文編輯器 / Edit Website Content
+          </h3>
+        </div>
+        <button onclick="closeContentEditor()" aria-label="Close content editor" class="p-2 rounded-full border border-hairline bg-stageCard text-mutedAsh hover:text-parchment hover:border-amberGlow transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-mutedAsh leading-relaxed mt-4 mb-5" data-i18n="ed_desc">
+        可直接修改個人簡介、精選作品、創作經歷與聯絡資訊；儲存後會自動保存在此瀏覽器中，也可一鍵下載已更新內文的完整 HTML 檔。
+      </p>
+
+      <!-- Editor Section Tabs -->
+      <div class="flex flex-wrap gap-2 pb-5 border-b border-hairline/80">
+        <button type="button" onclick="switchEditorTab('bio')" id="edTab_bio" class="ed-tab-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-amberGlow bg-amberGlow/15 text-tungsten cursor-pointer transition-all">
+          1. 個人簡介 Bio & Hero
+        </button>
+        <button type="button" onclick="switchEditorTab('works')" id="edTab_works" class="ed-tab-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-hairline bg-stageCard text-mutedAsh hover:text-parchment cursor-pointer transition-all">
+          2. 創作作品 Works
+        </button>
+        <button type="button" onclick="switchEditorTab('cv')" id="edTab_cv" class="ed-tab-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-hairline bg-stageCard text-mutedAsh hover:text-parchment cursor-pointer transition-all">
+          3. 創作經歷 CV
+        </button>
+        <button type="button" onclick="switchEditorTab('press')" id="edTab_press" class="ed-tab-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-hairline bg-stageCard text-mutedAsh hover:text-parchment cursor-pointer transition-all">
+          3.5 媒體報導 Press
+        </button>
+        <button type="button" onclick="switchEditorTab('contact')" id="edTab_contact" class="ed-tab-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] border border-hairline bg-stageCard text-mutedAsh hover:text-parchment cursor-pointer transition-all">
+          4. 聯絡資訊 Contact
+        </button>
+      </div>
+
+      <!-- Dynamic Editor Body -->
+      <div id="contentEditorBody" class="py-6 space-y-5">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Editor Footer Actions -->
+      <div class="pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="resetAllCustomContent()" class="px-4 py-2 rounded-full border border-hairline hover:border-red-400/60 text-xs text-mutedAsh hover:text-red-300 transition-colors cursor-pointer" data-i18n="ed_reset">
+            還原預設內文 Reset Default
+          </button>
+          <button type="button" onclick="copyContentBackupJson()" class="px-4 py-2 rounded-full border border-hairline hover:border-amberGlow/60 bg-stageCard text-xs text-parchment hover:text-tungsten transition-colors cursor-pointer">
+            複製內文備份碼 Copy Backup
+          </button>
+          <button type="button" onclick="toggleBackupRestoreBox()" class="px-4 py-2 rounded-full border border-hairline hover:border-amberGlow/60 bg-stageCard text-xs text-parchment hover:text-tungsten transition-colors cursor-pointer">
+            貼上還原備份 Restore Backup
+          </button>
+          <button type="button" onclick="exportUpdatedHtml()" class="px-4 py-2 rounded-full border border-amberGlow/50 bg-stageCard hover:bg-amberGlow/15 text-xs text-tungsten transition-colors cursor-pointer" data-i18n="ed_export">
+            下載更新後 HTML 檔
+          </button>
+        </div>
+
+        <button type="button" onclick="saveAndApplyContentEditor()" class="px-6 py-2.5 rounded-full bg-amberGlow text-obsidian font-medium text-xs tracking-[0.14em] uppercase hover:bg-tungsten transition-colors cursor-pointer" data-i18n="ed_save">
+          儲存並套用 Save & Apply
+        </button>
+      </div>
+
+      <!-- Collapsible Backup Restore Drawer -->
+      <div id="backupRestoreBox" class="hidden mt-4 p-4 rounded-xl border border-amberGlow/40 bg-obsidian/90 space-y-3">
+        <div class="text-xs text-tungsten">請貼上先前複製的內文備份碼（JSON），點擊「確認還原」即可載入所有修改：</div>
+        <textarea id="backupRestoreInput" rows="3" placeholder='{"zh": ...}' class="w-full px-3 py-2 rounded-lg bg-stageCard border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="toggleBackupRestoreBox()" class="px-3.5 py-1.5 rounded-full border border-hairline text-xs text-mutedAsh hover:text-parchment cursor-pointer">取消</button>
+          <button type="button" onclick="applyContentBackupJson()" class="px-4 py-1.5 rounded-full bg-amberGlow text-obsidian font-medium text-xs cursor-pointer">確認還原</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification Box (No alert() used) -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-sm rounded-xl border border-amberGlow/60 bg-charcoal/95 px-5 py-3.5 shadow-2xl flex items-center gap-3">
+    <span class="w-2 h-2 rounded-full bg-amberGlow shrink-0"></span>
+    <span id="toastMessage" class="text-xs sm:text-sm text-parchment tracking-wide"></span>
+  </div>
+
+  <!-- Application Data & Bilingual Logic -->
+  <script>
+    // Current UI Language State ('zh' or 'en')
+    let currentLang = 'zh';
+    let currentWorkFilter = 'all';
+    let activeGalleryIndex = 0;
+    let activeEditorTab = 'bio';
+
+    // LocalStorage Keys for Persisting User-Uploaded Photos & Edited Content
+    const STORAGE_PORTRAIT_KEY = 'wenhsuan_artist_portrait_v1';
+    const STORAGE_WORKS_PHOTOS_KEY = 'wenhsuan_works_photos_v1';
+    const STORAGE_CONTENT_KEY = 'wenhsuan_custom_content_v1';
+
+    // In-memory store for uploaded base64 data URLs
+    let customPortraitDataUrl = null;
+    let customWorksPhotos = {}; // { [workId]: [dataUrl1, dataUrl2, ...] }
+
+    function applyPortraitToDOM() {
+      const portraitEl = document.getElementById('artistPortraitImg');
+      if (!portraitEl) return;
+      portraitEl.src = customPortraitDataUrl || 'https://placehold.co/600x800/15151A/E2B07E?text=Wen-Hsuan+Chen%0A%E9%99%B3%E7%8E%9F%E8%90%B1';
+    }
+
+    function savePortraitStorage() {
+      try {
+        if (customPortraitDataUrl) {
+          localStorage.setItem(STORAGE_PORTRAIT_KEY, customPortraitDataUrl);
+        } else {
+          localStorage.removeItem(STORAGE_PORTRAIT_KEY);
+        }
+      } catch (storageErr) {
+        console.warn('Storage quota reached for portrait, retrying with higher compression.');
+      }
+    }
+
+    function saveWorksPhotosStorage() {
+      try {
+        localStorage.setItem(STORAGE_WORKS_PHOTOS_KEY, JSON.stringify(customWorksPhotos));
+      } catch (storageErr) {
+        console.warn('Storage quota reached for works photos, trimming oldest items to fit.');
+        const trimmed = {};
+        Object.keys(customWorksPhotos).forEach(k => {
+          if (Array.isArray(customWorksPhotos[k]) && customWorksPhotos[k].length > 0) {
+            trimmed[k] = customWorksPhotos[k].slice(-4);
+          }
+        });
+        try {
+          localStorage.setItem(STORAGE_WORKS_PHOTOS_KEY, JSON.stringify(trimmed));
+          customWorksPhotos = trimmed;
+        } catch (e2) {
+          console.warn('Could not persist works photos to localStorage:', e2);
+        }
+      }
+    }
+
+    function loadStoredPhotos() {
+      try {
+        if (window.__PRELOADED_ARTIST_PORTRAIT__) {
+          customPortraitDataUrl = window.__PRELOADED_ARTIST_PORTRAIT__;
+          savePortraitStorage();
+          delete window.__PRELOADED_ARTIST_PORTRAIT__;
+        } else {
+          const savedPortrait = localStorage.getItem(STORAGE_PORTRAIT_KEY);
+          if (savedPortrait) {
+            customPortraitDataUrl = savedPortrait;
+          }
+        }
+
+        if (window.__PRELOADED_WORKS_PHOTOS__ && typeof window.__PRELOADED_WORKS_PHOTOS__ === 'object') {
+          customWorksPhotos = window.__PRELOADED_WORKS_PHOTOS__;
+          saveWorksPhotosStorage();
+          delete window.__PRELOADED_WORKS_PHOTOS__;
+        } else {
+          const savedWorksPhotos = localStorage.getItem(STORAGE_WORKS_PHOTOS_KEY);
+          if (savedWorksPhotos) {
+            const parsed = JSON.parse(savedWorksPhotos);
+            if (parsed && typeof parsed === 'object') {
+              customWorksPhotos = parsed;
+            }
+          }
+        }
+
+        applyPortraitToDOM();
+      } catch (err) {
+        console.warn('Could not load stored photos:', err);
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 1000, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePortraitUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        let dataUrl = await compressImageFile(file, 960, 0.75);
+        if (dataUrl.length > 1400000) {
+          dataUrl = await compressImageFile(file, 720, 0.65);
+        }
+        customPortraitDataUrl = dataUrl;
+        applyPortraitToDOM();
+        savePortraitStorage();
+        renderPhotoManagerSlots();
+        showToast(currentLang === 'zh' ? '已成功更新並儲存個人形象照！' : 'Artist portrait updated & saved!');
+      } catch (err) {
+        showToast(currentLang === 'zh' ? '照片讀取失敗，請重試。' : 'Failed to load image.');
+      }
+      event.target.value = '';
+    }
+
+    function clearAllCustomPhotos() {
+      customPortraitDataUrl = null;
+      customWorksPhotos = {};
+      localStorage.removeItem(STORAGE_PORTRAIT_KEY);
+      localStorage.removeItem(STORAGE_WORKS_PHOTOS_KEY);
+      applyPortraitToDOM();
+      renderWorks();
+      renderPhotoManagerSlots();
+      showToast(currentLang === 'zh' ? '已清除自訂照片並恢復預設圖框。' : 'All custom photos reset.');
+    }
+
+    // Bilingual UI Dictionary
+    const uiStrings = {
+      zh: {
+        nav_bio: '關於我 Bio',
+        nav_works: '精選創作 Works',
+        nav_cv: '創作經歷 CV',
+        nav_press: '媒體報導 Press',
+        nav_contact: '聯絡 Contact',
+        nav_edit: '編輯內文',
+        nav_edit_full: '編輯網站內文 Edit Content',
+        nav_photos: '上傳照片',
+        nav_photos_full: '上傳／管理網站照片 Upload Photos',
+        upload_portrait_btn: '更換個人照',
+        upload_work_btn: '上傳劇照',
+        pm_title: '上傳與管理網站照片 / Upload Local Photos',
+        pm_desc: '因網頁預覽無法直接讀取電腦本機資料夾路徑，請在此直接點選您電腦中的 JPG/PNG 檔案。上傳後照片將即時顯示並自動儲存在此瀏覽器中。',
+        pm_reset: '重設所有照片 Reset Photos',
+        pm_done: '完成 Done',
+        ed_title: '線上內文編輯器 / Edit Website Content',
+        ed_desc: '可直接修改個人簡介、精選作品、創作經歷與聯絡資訊；儲存後會自動保存在此瀏覽器中，也可一鍵下載已更新內文的完整 HTML 檔。',
+        ed_reset: '還原預設內文 Reset Default',
+        ed_export: '下載更新後 HTML 檔',
+        ed_save: '儲存並套用 Save & Apply',
+        hero_role: '獨立藝術玩家 ・ 舞蹈編創 ・ 自由表演藝術工作者',
+        hero_name_primary: '陳玟萱',
+        hero_name_secondary: 'Wen-Hsuan Chen',
+        hero_quote: '「相信藝術不只是呈現，而是行動的開始；透過身體作為載體，提出對社會的提問與回應。」',
+        hero_cta_works: '探索創作作品 Explore Works',
+        hero_cta_cv: '檢視創作經歷 View CV',
+        bio_heading: '關於我',
+        bio_fact_1_label: '學歷背景',
+        bio_fact_1_val: '臺北市立大學舞蹈學系碩士班',
+        bio_fact_2_label: '國際駐節',
+        bio_fact_2_val: '2024 Camping Paris (CN D)',
+        bio_fact_3_label: '創作領域',
+        bio_fact_3_val: '當代編舞、行為藝術創作、肢體實驗劇場',
+        bio_p1: '現就讀於臺北市立大學舞蹈學系碩士班表演創作組（2018–2022 臺北市立大學舞蹈學系學士，主修編舞）。林口／花蓮人，現為自由表演藝術工作者。',
+        bio_p2: '曾與許多傑出的藝術家與團體合作，如許芳宜、董怡芬、長弓舞蹈劇場、三十舞蹈劇場、創造焦點、李秀芬、郭爵愷、嚴婕瑄等，涉足當代舞、跨領域展演與實驗性影像等多元形式；2024年亦以駐節微型藝術家身份參與由法國國家編舞中心（CND）舉辦的 Camping Paris。',
+        bio_p3: '自身創作長期關注「自我認同」、「兒童性暴力」、「身體與記憶」等議題，期望透過身體作為載體，提出對社會的提問與回應。相信藝術不只是呈現，而是行動的開始，期待作品能夠像種子般播種於人們心中，經由觀者的感知與對話發芽茁壯，最終開出理解、修復與改變的花朵。',
+        bio_keywords_title: '核心創作命題 / Core Research Themes',
+        works_heading: '精選創作作品集',
+        filter_all: '全部作品 All',
+        filter_solo: '獨舞與個人編創 Solo & Core',
+        filter_collab: '國際共創與實驗 Collab & Tech',
+        featured_badge: 'CHOREOGRAPHIC WORK ・ 焦點創作',
+        read_notes_btn: '閱讀完整創作論述 Statement & Notes',
+        watch_video_btn: '觀看完整影像 Watch Video',
+        view_details_btn: '作品論述與影像 Details',
+        cv_heading: '創作經歷',
+        cv_subtitle: 'Choreographic Works & Presentations (2022–2026)',
+        press_heading: '媒體報導',
+        press_subtitle: 'Selected Interviews & Features',
+        press_read_link: '閱讀全文 Read Article ↗',
+        contact_heading: '聯絡與演出邀約',
+        contact_desc: '歡迎藝術節策展、演出巡演邀約、編創委託、跨領域合作或工作坊交流。亦提供策展人與媒體一鍵複製中英文藝術家簡介。',
+        copy_email_tag: 'Direct Mail',
+        copy_email_btn: '複製聯絡信箱 Copy Email',
+        copy_bio_tag: 'Curator Utility',
+        copy_bio_btn: '複製藝術家簡介 Copy Bio',
+        form_title: '合作與邀約訊息 / Collaboration Inquiry',
+        form_name: '姓名 / 單位 Name & Org',
+        form_email: '聯絡信箱 Email',
+        form_type: '合作類型 Inquiry Type',
+        form_msg: '訊息內容 Message',
+        form_submit: '發送合作邀約 Send Inquiry',
+        footer_rights: '版權所有。',
+        toast_copied: '已複製中英文藝術家簡介至剪貼簿！',
+        toast_email_copied: '已複製信箱 vivi50332123@gmail.com 至剪貼簿！',
+        toast_sent: '感謝您的來信！合作邀約訊息已為您開啟郵件傳送視窗。',
+        inquiry_options: [
+          '演出與藝術節巡演邀約 Performance Booking',
+          '編創委託創作 Choreography Commission',
+          '跨領域與影像合作 Interdisciplinary / Film',
+          '工作坊與教學交流 Workshop & Exchange'
+        ]
+      },
+      en: {
+        nav_bio: 'Bio',
+        nav_works: 'Works',
+        nav_cv: 'CV',
+        nav_press: 'Press',
+        nav_contact: 'Contact',
+        nav_edit: 'Edit Text',
+        nav_edit_full: 'Edit Website Content',
+        nav_photos: 'Upload Photos',
+        nav_photos_full: 'Upload / Manage Website Photos',
+        upload_portrait_btn: 'Replace Portrait',
+        upload_work_btn: 'Upload Photos',
+        pm_title: 'Upload & Manage Local Photos',
+        pm_desc: 'Select local JPG/PNG files directly from your device. Uploaded photos render immediately across the portfolio and persist in your browser.',
+        pm_reset: 'Reset All Photos',
+        pm_done: 'Done',
+        ed_title: 'Edit Website Content',
+        ed_desc: 'Edit your bio, works, CV, and contact details directly. Changes persist in your browser, and you can export a standalone updated HTML file anytime.',
+        ed_reset: 'Reset Default',
+        ed_export: 'Download Updated HTML',
+        ed_save: 'Save & Apply',
+        hero_role: 'Independent Art Player ・ Dance Choreographer ・ Independent Performing Artist',
+        hero_name_primary: 'Wen-Hsuan Chen',
+        hero_name_secondary: '陳玟萱',
+        hero_quote: '"Art is not merely presentation, but the beginning of action—using the body as a vessel to question and respond to society."',
+        hero_cta_works: 'Explore Works',
+        hero_cta_cv: 'View Choreographic CV',
+        bio_heading: 'About the Artist',
+        bio_fact_1_label: 'Education',
+        bio_fact_1_val: 'MFA in Choreography & Performance, Univ. of Taipei',
+        bio_fact_2_label: 'Residency',
+        bio_fact_2_val: '2024 Camping Paris (CN D, France)',
+        bio_fact_3_label: 'Practice',
+        bio_fact_3_val: 'Contemporary Choreography ・ Performance Art ・ Physical Experimental Theatre',
+        bio_p1: 'Currently pursuing an MFA in Choreography & Performance at University of Taipei (BA in Dance, Major in Choreography, 2018–2022). Originally from Linkou and Hualien, Taiwan, she works as an independent performing artist.',
+        bio_p2: 'She has collaborated with artists and companies including Hsu Fang-Yi, Tung Yi-Fen, Chang Dance Theater, SunShier Dance Theatre, Eye Catching Circus, Lee Hsiu-Fen, Kuo Chueh-Kai, and Yen Chieh-Hsuan. In 2024, I participated in Camping Paris, organized by the Centre National de la Danse (CND), as a Resident Micro-Artist.',
+        bio_p3: 'Her choreographic practice focuses on self-identity, child sexual violence, and body and memory. Believing that art is not merely presentation but the beginning of action, she hopes each work acts as a seed planted in the audience—germinating through perception and dialogue into understanding, healing, and change.',
+        bio_keywords_title: 'Core Research Themes',
+        works_heading: 'Selected Choreographic Works',
+        filter_all: 'All Works',
+        filter_solo: 'Solo & Choreography',
+        filter_collab: 'International & Tech',
+        featured_badge: 'FEATURED CHOREOGRAPHY',
+        read_notes_btn: 'Read Artist Statement',
+        watch_video_btn: 'Watch Full Video',
+        view_details_btn: 'Statement & Video',
+        cv_heading: 'Choreographic Experience',
+        cv_subtitle: 'Choreographic Works & Presentations (2022–2026)',
+        press_heading: 'Press & Media',
+        press_subtitle: 'Selected Interviews & Features',
+        press_read_link: 'Read Article ↗',
+        contact_heading: 'Contact & Inquiries',
+        contact_desc: 'Available for festival programming, touring presentations, choreographic commissions, interdisciplinary collaborations, and workshops. Use the one-click utility below to copy the bilingual artist bio.',
+        copy_email_tag: 'Direct Mail',
+        copy_email_btn: 'Copy Email Address',
+        copy_bio_tag: 'Curator Utility',
+        copy_bio_btn: 'Copy Artist Bio (ZH/EN)',
+        form_title: 'Collaboration Inquiry',
+        form_name: 'Name / Organization',
+        form_email: 'Email Address',
+        form_type: 'Inquiry Type',
+        form_msg: 'Message',
+        form_submit: 'Send Inquiry',
+        footer_rights: 'All Rights Reserved.',
+        toast_copied: 'Bilingual artist bio copied to clipboard!',
+        toast_email_copied: 'Copied vivi50332123@gmail.com to clipboard!',
+        toast_sent: 'Thank you! Opening your email client to send your inquiry.',
+        inquiry_options: [
+          'Performance Booking & Festival Touring',
+          'Choreography Commission',
+          'Interdisciplinary / Experimental Film Collaboration',
+          'Workshop & Artistic Exchange'
+        ]
+      }
+    };
+
+    // Core Research Keywords
+    const bioKeywords = [
+      { zh: '自我認同', en: 'Self-Identity' },
+      { zh: '兒童性暴力', en: 'Child Sexual Violence' },
+      { zh: '身體與記憶', en: 'Body & Memory' }
+    ];
+
+    // Complete Choreographic Works Dataset (Integrating all PDFs & User Statements + YouTube Links)
+    const worksData = [
+      {
+        id: 'relational-sample',
+        featured: true,
+        category: 'solo',
+        year: '2026',
+        titleZh: '《關係樣本》',
+        titleEn: 'Relational Sample',
+        roleZh: '編舞暨演出',
+        roleEn: 'Choreographer & Performer',
+        duration: '10 mins',
+        venueZh: '2026 大稻埕國際藝術節第六屆「明日藝人 Artist Next」決選 / 思劇場',
+        venueEn: "Thinkers' Theatre, Taipei / 6th Tua-Tiu-Tiann International Festival of Arts",
+        photoCreditZh: '作品劇照',
+        photoCreditEn: 'Production Still',
+        maxPhotos: 12,
+        defaultCover: 'https://placehold.co/800x520/141418/D49A5A?text=%E3%80%8A%E9%97%9C%E4%BF%82%E6%A8%A3%E6%9C%AC%E3%80%8B%0ARelational+Sample+(2026)',
+        keywords: ['Cuteness & Power', 'Autonomy', 'Gaze'],
+        summaryZh: '從「可愛」背後潛藏的不對等觀看與支配權力關係出發，探問個體如何在被觀看、被評價與被消費的過程中，重新奪回對自身身體與形象的詮釋權。',
+        summaryEn: 'Examines the asymmetrical power dynamics hidden behind "cuteness," asking how an individual reclaims agency over their own body, image, and self-care under gaze and evaluation.',
+        notesZh: '本作品從日常與親密關係中「可愛」所隱含的不對等觀看與保護／被保護權力出發，透過身體重新檢視個體在被觀看與評價下如何維持主體性與自我照顧。',
+        notesEn: 'Starting from the power dynamics embedded in "cuteness" across everyday and intimate interactions, this work uses the body to question how subjectivity and self-care are sustained under gaze.'
+      },
+      {
+        id: 'table-between-times',
+        featured: true,
+        category: 'solo',
+        year: '2026',
+        titleZh: '《我獨自在昨天奔走於明天的餐桌》',
+        titleEn: 'The Table Between Times',
+        roleZh: '編舞暨演出',
+        roleEn: 'Choreographer & Dancer',
+        duration: '18 mins (13–14 mins touring ver.)',
+        venueZh: '第三屆獨自跳舞 Solo Dance 創作平台 / 華山1914文創園區',
+        venueEn: 'Huashan 1914 Creative Park, Taipei / 3rd Solo Dance Platform',
+        photoCreditZh: '攝影／林育全',
+        photoCreditEn: 'Photo by Yu-Quan Lin',
+        maxPhotos: 12,
+        defaultCover: 'https://placehold.co/800x520/141418/E2B07E?text=%E3%80%8A%E6%88%91%E7%8D%A8%E8%87%AA%E5%9C%A8%E6%98%A8%E5%A4%A9%E5%A5%94%E8%B5%B0%E6%96%BC%E6%98%8E%E5%A4%A9%E7%9A%84%E9%A4%90%E6%A1%8C%E3%80%8B%0AThe+Table+Between+Times+(%E6%94%9D%E5%BD%B1%EF%BC%8F%E6%9E%97%E8%82%B2%E5%85%A8)',
+        keywords: ['Direct', 'Indirect', 'Loss'],
+        summaryZh: '以華人家庭「圓桌餐桌禮儀」為核心場域，檢視日常飲食規訓與等待轉盤的動作節奏，如何無聲地塑造身體姿態與人際秩序。',
+        summaryEn: 'The work takes “the dining table” as its central site of inquiry, examining how Asian dining etiquette operates in everyday life and how it silently shapes bodily posture, movement rhythms, and interpersonal relations.',
+        notesZh: '碗盤交錯、筷匙輕響之間，一場無聲的儀式悄然展開。\n細瑣的餐桌禮儀，規範著人與人之間的距離與關係，也在不知不覺中塑造著我的身體。\n如何坐、如何伸手、如何停頓...欸！他們說，筷子不能插在飯上面！！',
+        notesEn: 'Through the deconstruction and reconfiguration of eating practices, waiting, and interactional rules, the work frames the dining table as a microcosm of social order, revealing how respect, hierarchy, and relational structures become embodied and inscribed in the body. Using the body as its primary medium, the creator transforms quotidian table gestures into a series of embodied practices and questions, through which familiar actions are re-seen and new modes of perception and understanding are generated.'
+      },
+      {
+        id: 'secondary-body',
+        featured: true,
+        category: 'solo',
+        year: '2025',
+        titleZh: '《次要身體 Secondary Body》',
+        titleEn: 'Secondary Body',
+        roleZh: '編舞暨演出',
+        roleEn: 'Choreographer & Performer',
+        duration: '15 mins (12 mins premiere ver.)',
+        venueZh: '三十沙龍聯合測試作品 / 三十舞蹈劇場',
+        venueEn: 'SunShier Theatre, Taipei / SunShier Salon',
+        photoCreditZh: '作品劇照',
+        photoCreditEn: 'Production Still',
+        maxPhotos: 12,
+        defaultCover: 'https://placehold.co/800x520/141418/D49A5A?text=%E3%80%8A%E6%AC%A1%E8%A6%81%E8%BA%AB%E9%AB%94+Secondary+Body%E3%80%8B%0A(2025)',
+        keywords: ['Supporting Role', 'High Sensitivity', '1-to-3 Network'],
+        summaryZh: '以「配角」作為創作主體發展單人表演，在身體、空間、觀眾與聲音的一對三互動網絡中，鬆動主配角的權力結構。',
+        summaryEn: 'Centers the "supporting role" as the subject of a solo performance, weaving a 1-to-3 interactive network across body, space, audience, and sound to destabilize protagonist/supporting hierarchies.',
+        notesZh: '以「配角」作為單人創作主體，透過表演者與空間、配角身體、聲音交疊及觀眾席凝視的結構編排，探問邊緣位置與自我認同的流動性。',
+        notesEn: 'Centers the supporting role in a solo work across spatial shifts, peripheral movement, overlapping voice, and audience gaze to question marginality and shifting identity.'
+      },
+      {
+        id: 'symphony-of-souls',
+        featured: false,
+        category: 'solo',
+        year: '2024',
+        titleZh: '《遊戲中的靈魂交響曲》',
+        titleEn: 'Symphony of Souls in the Game',
+        roleZh: '創作者暨演出者',
+        roleEn: 'Creator & Performer',
+        duration: '10 mins',
+        venueZh: 'Dance Park × 舞蹈馬拉松 / 皇冠小劇場',
+        venueEn: 'Crown Theater, Taipei / Dance Park x Dance Marathon',
+        photoCreditZh: '作品劇照',
+        photoCreditEn: 'Production Still',
+        maxPhotos: 12,
+        defaultCover: 'https://placehold.co/800x520/141418/E2B07E?text=%E3%80%8A%E9%81%8A%E6%88%B2%E4%B8%AD%E7%9A%84%E9%9D%88%E9%AD%82%E4%BA%A4%E9%9F%BF%E6%9B%B2%E3%80%8B%0ASymphony+of+Souls+in+the+Game+(2024)',
+        keywords: ['Child Protection', 'Indirect Gaze', 'Pinball & Candy'],
+        summaryZh: '直面台灣幼兒園性侵案與兒童性暴力議題，透過「野狼彈珠台」、鈴鐺警示與糖果意象，提問身為舞蹈與表演藝術教育者我們能怎麼做。',
+        summaryEn: 'Confronts child sexual abuse cases in Taiwan through the metaphors of a pinball machine, warning bells, and candy—asking what dance and performing arts educators can do.',
+        notesZh: '關注兒童性暴力與幼保教育安全議題，以看似遊戲與糖果表象下的警示與凝視，反思表演藝術與教育者在守護孩子行動中的角色。',
+        notesEn: 'Addresses child sexual violence and early-care accountability through playful and candy-like motifs contrasted with warning signals, reflecting on the responsibility of arts educators.'
+      },
+      {
+        id: 'rules-of-obedience',
+        featured: true,
+        category: 'solo',
+        year: '2025',
+        titleZh: '《乖乖的＿＿＿法則：隨機實驗》',
+        titleEn: 'The Rules of ______: A Random Experiment',
+        roleZh: '編舞暨演出',
+        roleEn: 'Choreographer & Performer',
+        duration: '15 mins',
+        venueZh: 'idt國際愛跳舞即興節—即興流水席 / 衛武營國家藝術文化中心',
+        venueEn: 'i·dance Taiwan / National Kaohsiung Center for the Arts (Weiwuying)',
+        maxPhotos: 12,
+        defaultCover: 'https://placehold.co/800x520/141418/D49A5A?text=%E3%80%8A%E4%B9%96%E4%B9%96%E7%9A%84%E6%B3%95%E5%89%87%EF%BC%9A%E9%9A%A8%E6%A9%9F%E5%AF%A6%E9%A9%97%E3%80%8B+(2025)',
+        keywords: ['Conditioning', 'Chance', 'Improvisation'],
+        summaryZh: '作品以「抽到的糖果順序」作為結構起點，決定作品的發展走向，並在缺乏前提說明的情況下，開啟觀者對敘事與意義的自由解讀。',
+        summaryEn: 'The work takes the sequence of drawn candies as a structural starting point, determining the trajectory of the performance, while opening up a space for audience interpretation of narrative and meaning in the absence of explicit framing.',
+        notesZh: '顏色所引發的聯想觸發創作者的身體記憶，進而轉化為一系列身體動詞；當這些與自身經驗相關的動作被重新串連與組合時，作品試圖探索是否能由此表演出某一部分的自我，或生命中的片段經驗。同時，作品也持續提問：看似隨機生成的排列與選擇，是否其實早已在某種潛在結構或冥冥之中被預先決定，從而構成一種被遮蔽的必然性。',
+        notesEn: 'Associations triggered by colour evoke the creator’s bodily memory, which is then translated into a series of embodied action verbs. Through the recombination and sequencing of these actions drawn from personal experience, the work explores whether it is possible to perform fragments of the self, or partial episodes of lived experience. At the same time, it continues to question whether what appears to be random arrangement and selection may in fact already be determined by an underlying structure or an unseen inevitability, thereby forming a concealed sense of causality.'
+      },
+      {
+        id: 'cnd-camping-paris',
+        featured: false,
+        category: 'collab',
+        year: '2024',
+        titleZh: '《###丼###》',
+        titleEn: '###丼###',
+        roleZh: '共同創作（與劉力瑋、楊潔米、林穎、李均君、黃敏薰）',
+        roleEn: 'Co-creator (with Li-Wei Liu, Jamie Yang, Ying Lin, Chun-Chun Li, Min-Hsun Huang)',
+        duration: '20 mins',
+        venueZh: '2024 Camping Paris 駐節創作 / 法國國家編舞中心（CN D）',
+        venueEn: 'Centre National de la Danse (CN D) / Camping Paris 2024 (2024/10/19)',
+        maxPhotos: 12,
+        defaultCover: 'https://placehold.co/800x520/141418/E2B07E?text=%E3%80%8A%23%23%23%23%23%23%23%E3%80%8B%0ACamping+Paris+2024+(CN+D)',
+        keywords: ['Censorship', 'Collective', 'CN D Paris'],
+        noStatement: true,
+        summaryZh: '',
+        summaryEn: '',
+        notesZh: '',
+        notesEn: ''
+      },
+      {
+        id: 'keep-distance',
+        featured: false,
+        category: 'collab',
+        year: '2023',
+        titleZh: '《恰到好處的距離》',
+        titleEn: 'Keep Distance',
+        roleZh: '科技舞蹈編創',
+        roleEn: 'Telematic Dance Choreographer',
+        duration: '15–20 mins',
+        venueZh: '網路虛擬平台 Gather.town',
+        venueEn: 'Gather.town',
+        maxPhotos: 12,
+        defaultCover: 'https://placehold.co/800x520/141418/E2B07E?text=%E3%80%8A%E6%81%B0%E5%88%B0%E5%A5%BD%E8%99%95%E7%9A%84%E8%B7%9D%E9%9B%A2%E3%80%8B%0AKeep+Distance+(Gather.town)',
+        keywords: ['Telematic', 'Gather.town', 'Proxemics'],
+        summaryZh: '於虛擬空間 Gather.town 展開的科技肢體編創，探索數位距離、觀看位置與線上互動中的身體界線。',
+        summaryEn: 'A telematic dance creation set in Gather.town exploring digital proximity, viewpoints, and bodily boundaries in virtual interaction.',
+        notesZh: '透過網路虛擬場域 Gather.town 進行肢體與空間互動實驗，重新思考線上連線中的距離與相遇。',
+        notesEn: 'Explores spatial and bodily interaction inside Gather.town, reconsidering distance and encounter in online spaces.'
+      }
+    ];
+
+    async function handleWorkPhotosUpload(workId, event, maxCount = 12) {
+      const files = Array.from(event.target.files || []).slice(0, maxCount);
+      if (!files.length) return;
+      try {
+        const compressedList = [];
+        for (const f of files) {
+          let dataUrl = await compressImageFile(f, 1024, 0.72);
+          if (dataUrl.length > 950000) {
+            dataUrl = await compressImageFile(f, 768, 0.62);
+          }
+          compressedList.push(dataUrl);
+        }
+        const existingPhotos = Array.isArray(customWorksPhotos[workId]) ? customWorksPhotos[workId] : [];
+        const mergedPhotos = [...existingPhotos, ...compressedList].slice(0, maxCount);
+        customWorksPhotos[workId] = mergedPhotos;
+        saveWorksPhotosStorage();
+        renderWorks();
+        renderPhotoManagerSlots();
+        // If modal is currently open for this work, refresh it
+        const modal = document.getElementById('workModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          openWorkModal(workId, mergedPhotos.length - 1);
+        }
+        showToast(
+          currentLang === 'zh'
+            ? `已新增並儲存 ${compressedList.length} 張劇照（目前共 ${mergedPhotos.length} 張）！`
+            : `Added & saved ${compressedList.length} photo(s) (${mergedPhotos.length} total)!`
+        );
+      } catch (err) {
+        showToast(currentLang === 'zh' ? '劇照讀取失敗，請重試。' : 'Failed to upload stage photos.');
+      }
+      event.target.value = '';
+    }
+
+    function removeSingleWorkPhoto(workId, indexToRemove) {
+      const existingPhotos = Array.isArray(customWorksPhotos[workId]) ? customWorksPhotos[workId] : [];
+      if (!existingPhotos.length) return;
+      const updated = existingPhotos.filter((_, idx) => idx !== indexToRemove);
+      if (updated.length > 0) {
+        customWorksPhotos[workId] = updated;
+      } else {
+        delete customWorksPhotos[workId];
+      }
+      saveWorksPhotosStorage();
+      renderWorks();
+      renderPhotoManagerSlots();
+      const modal = document.getElementById('workModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (updated.length > 0) {
+          openWorkModal(workId, Math.min(indexToRemove, updated.length - 1));
+        } else {
+          closeWorkModal();
+        }
+      }
+      showToast(currentLang === 'zh' ? '已移除該張劇照。' : 'Removed photo.');
+    }
+
+    function clearWorkPhotos(workId) {
+      delete customWorksPhotos[workId];
+      saveWorksPhotosStorage();
+      renderWorks();
+      renderPhotoManagerSlots();
+      showToast(currentLang === 'zh' ? '已重設該作品的劇照。' : 'Reset photos for this work.');
+    }
+
+    // Choreographic Experience Only CV Dataset (2023–2026)
+    const cvData = [
+      {
+        year: '2026',
+        titleZh: '《關係樣本》— 大稻埕國際藝術節第六屆「明日藝人 Artist Next」決選',
+        titleEn: '"Relational Sample" — Artist Next Finalist, 6th Tua-Tiu-Tiann International Festival of Arts',
+        detailZh: '編舞暨演出',
+        detailEn: 'Choreographer & Performer'
+      },
+      {
+        year: '2026',
+        titleZh: '《我獨自在昨天奔走於明天的餐桌》— 第三屆獨自跳舞 Solo Dance 創作平台（華山1914文創園區）',
+        titleEn: '"The Table Between Times" — 3rd Solo Dance Platform (Huashan 1914 Creative Park)',
+        detailZh: '編舞暨獨舞演出',
+        detailEn: 'Choreographer & Solo Performer'
+      },
+      {
+        year: '2025',
+        titleZh: '《乖乖的＿＿＿法則：隨機實驗》— 衛武營國家藝術文化中心（idt國際愛跳舞即興節—即興流水席）',
+        titleEn: '"The Rules of ______: A Random Experiment" — Weiwuying (i·dance Taiwan Improvisation Banquet)',
+        detailZh: '編舞暨獨舞演出',
+        detailEn: 'Choreographer & Solo Performer'
+      },
+      {
+        year: '2025',
+        titleZh: '《次要身體 Secondary Body》— 三十沙龍聯合測試作品（三十舞蹈劇場）',
+        titleEn: '"Secondary Body" — SunShier Salon Dance Platform (SunShier Dance Theatre)',
+        detailZh: '編舞',
+        detailEn: 'Choreographer'
+      },
+      {
+        year: '2024',
+        titleZh: '《遊戲中的靈魂交響曲》— 身體聚會所 × 舞蹈馬拉松（舞蹈空間舞團）',
+        titleEn: '"Symphony of Souls in the Game" — Dance Park x Dance Marathon (Dance Forum Taipei)',
+        detailZh: '創作者暨演出者',
+        detailEn: 'Creator & Solo Performer'
+      },
+      {
+        year: '2024',
+        titleZh: '《###丼###》— 法國國家編舞中心（CN D）Camping Paris 2024 駐節共同創作',
+        titleEn: '"###丼###" — Co-creation at Camping Paris 2024, Centre National de la Danse (CN D), France',
+        detailZh: '駐節微型藝術家／共同創作',
+        detailEn: 'Micro-Residency Artist / Co-creator'
+      },
+      {
+        year: '2023',
+        titleZh: '《恰到好處的距離》— 網路平台 Gather.town',
+        titleEn: '"Keep Distance" — Gather.town',
+        detailZh: '創作者',
+        detailEn: 'Creator'
+      }
+    ];
+
+    // Press & Media Coverage Dataset
+    const pressData = [
+      {
+        outletZh: '聯合新聞網・閱讀藝文',
+        outletEn: 'udn Reading / Arts & Culture',
+        date: '2025-11-26',
+        titleZh: '2025 Camping Asia／北藝中心串聯藝術星球的中繼站：技巧之外',
+        titleEn: '2025 Camping Asia: Taipei Performing Arts Center as a Hub Connecting Art Planets — Beyond Technique',
+        excerptZh: '專訪臺北市立大學舞蹈學系碩士班表演創作組的陳玟萱，談論如何在日常步伐與生活動作中提問「什麼是舞者」，並分享將舞蹈帶向更貼近一般民眾與家人的創作願景。',
+        excerptEn: 'Features Wen-Hsuan Chen from the MFA in Choreography & Performance at University of Taipei on questioning definitions of "dancer" through everyday gestures and bringing dance closer to family and broader audiences.',
+        url: 'https://reading.udn.com/read/story/7009/9163644'
+      }
+    ];
+
+    function getWorkPhotos(work) {
+      const custom = customWorksPhotos[work.id];
+      if (Array.isArray(custom) && custom.length > 0) {
+        return custom;
+      }
+      return [work.defaultCover];
+    }
+
+    function renderBioKeywords() {
+      const container = document.getElementById('bioKeywordsContainer');
+      if (!container) return;
+      container.innerHTML = bioKeywords.map(kw => `
+        <span class="px-3.5 py-1.5 rounded-full border border-hairline bg-stageCard/90 text-xs tracking-[0.1em] text-parchment/90">
+          ${currentLang === 'zh' ? kw.zh : kw.en}
+        </span>
+      `).join('');
+    }
+
+    function filterWorks(category) {
+      currentWorkFilter = category;
+      document.querySelectorAll('.work-filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.classList.add('active', 'border-amberGlow', 'bg-amberGlow/15', 'text-tungsten');
+          btn.classList.remove('border-hairline', 'bg-stageCard', 'text-mutedAsh');
+        } else {
+          btn.classList.remove('active', 'border-amberGlow', 'bg-amberGlow/15', 'text-tungsten');
+          btn.classList.add('border-hairline', 'bg-stageCard', 'text-mutedAsh');
+        }
+      });
+      renderWorks();
+    }
+
+    function renderWorks() {
+      const featuredContainer = document.getElementById('featuredWorkContainer');
+      const gridContainer = document.getElementById('worksGrid');
+      if (!featuredContainer || !gridContainer) return;
+
+      const filtered = worksData.filter(w => currentWorkFilter === 'all' || w.category === currentWorkFilter);
+      const featuredWork = filtered.find(w => w.featured) || filtered[0];
+      const otherWorks = filtered.filter(w => w.id !== (featuredWork && featuredWork.id));
+
+      if (!featuredWork) {
+        featuredContainer.innerHTML = '';
+        gridContainer.innerHTML = '';
+        return;
+      }
+
+      const fPhotos = getWorkPhotos(featuredWork);
+      const fTitle = currentLang === 'zh' ? featuredWork.titleZh : featuredWork.titleEn;
+      const fSubTitle = currentLang === 'zh' ? featuredWork.titleEn : featuredWork.titleZh;
+      const fVenue = currentLang === 'zh' ? featuredWork.venueZh : featuredWork.venueEn;
+      const fSummary = currentLang === 'zh' ? featuredWork.summaryZh : featuredWork.summaryEn;
+      const dict = uiStrings[currentLang];
+
+      featuredContainer.innerHTML = `
+        <div class="rounded-2xl border border-amberGlow/45 bg-stageCard/95 overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[260px] bg-obsidian overflow-hidden group">
+            <img src="${fPhotos[0]}" alt="${escapeHtmlAttr(fTitle)}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+            <label class="absolute top-3.5 right-3.5 z-10 px-3.5 py-1.5 rounded-full bg-obsidian/85 hover:bg-amberGlow text-parchment hover:text-obsidian border border-amberGlow/60 text-[11px] tracking-[0.12em] backdrop-blur-md flex items-center gap-1.5 cursor-pointer transition-all">
+              <span>${dict.upload_work_btn}</span>
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleWorkPhotosUpload('${featuredWork.id}', event, ${featuredWork.maxPhotos || 6})" />
+            </label>
+            ${fPhotos.length > 1 ? `
+              <div class="absolute bottom-3 left-4 flex flex-wrap gap-1.5 max-w-[85%]">
+                ${fPhotos.map((_, i) => `<button type="button" onclick="openWorkModal('${featuredWork.id}', ${i})" class="px-2 py-0.5 rounded bg-obsidian/85 hover:bg-amberGlow text-[10px] text-tungsten hover:text-obsidian border border-hairline cursor-pointer transition-colors">#${i + 1}</button>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] tracking-[0.22em] uppercase text-amberGlow">${dict.featured_badge}</span>
+                <span class="text-xs text-mutedAsh">${featuredWork.year} ・ ${featuredWork.duration}</span>
+              </div>
+              <h3 class="font-serifDisplay text-2xl sm:text-3xl text-parchment leading-snug">${fTitle}</h3>
+              <div class="text-sm italic text-mutedAsh">${fSubTitle}</div>
+              <div class="text-xs text-tungsten/90 leading-relaxed">${fVenue}</div>
+              <p class="text-sm text-parchment/85 leading-relaxed pt-1">${fSummary}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-hairline/70">
+              <div class="flex flex-wrap gap-1.5">
+                ${(featuredWork.keywords || []).map(k => `<span class="px-2.5 py-1 rounded-full bg-obsidian border border-hairline text-[11px] text-mutedAsh">${k}</span>`).join('')}
+              </div>
+              <button onclick="openWorkModal('${featuredWork.id}', 0)" class="px-5 py-2.5 rounded-full bg-amberGlow/15 hover:bg-amberGlow text-tungsten hover:text-obsidian border border-amberGlow/60 text-xs tracking-[0.14em] transition-all cursor-pointer">
+                ${dict.read_notes_btn}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      gridContainer.innerHTML = otherWorks.map(work => {
+        const photos = getWorkPhotos(work);
+        const title = currentLang === 'zh' ? work.titleZh : work.titleEn;
+        const venue = currentLang === 'zh' ? work.venueZh : work.venueEn;
+        const summary = currentLang === 'zh' ? work.summaryZh : work.summaryEn;
+        return `
+          <article class="rounded-2xl border border-hairline hover:border-amberGlow/50 bg-stageCard overflow-hidden flex flex-col justify-between transition-all duration-300 group shadow-lg">
+            <div>
+              <div class="relative aspect-[16/10] bg-obsidian overflow-hidden">
+                <img src="${photos[0]}" alt="${escapeHtmlAttr(title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 border border-hairline text-[11px] text-tungsten">${work.year}</span>
+                <label class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 hover:bg-amberGlow text-parchment hover:text-obsidian border border-hairline hover:border-amberGlow text-[11px] cursor-pointer transition-colors">
+                  <span>${dict.upload_work_btn}</span>
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="handleWorkPhotosUpload('${work.id}', event, ${work.maxPhotos || 4})" />
+                </label>
+              </div>
+              <div class="p-5 sm:p-6 space-y-2.5">
+                <h4 class="font-serifDisplay text-xl text-parchment group-hover:text-tungsten transition-colors leading-snug">${title}</h4>
+                <div class="text-xs text-amberGlow/85 leading-relaxed">${venue}</div>
+                ${summary ? `<p class="text-xs sm:text-sm text-mutedAsh leading-relaxed pt-1">${summary}</p>` : ''}
+              </div>
+            </div>
+            <div class="px-5 sm:px-6 py-4 border-t border-hairline/70 flex items-center justify-between">
+              <span class="text-[11px] text-mutedAsh">${work.duration}</span>
+              ${work.noStatement ? '' : `
+                <button onclick="openWorkModal('${work.id}', 0)" class="text-xs tracking-[0.14em] text-tungsten hover:text-amberGlow transition-colors cursor-pointer">
+                  ${dict.view_details_btn} →
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCV() {
+      const container = document.getElementById('cvContainer');
+      if (!container) return;
+
+      const grouped = cvData.reduce((acc, item) => {
+        const yr = item.year || 'Archive';
+        if (!acc[yr]) acc[yr] = [];
+        acc[yr].push(item);
+        return acc;
+      }, {});
+
+      const years = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+      container.innerHTML = years.map(yr => `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 border-t border-hairline/80 pt-6">
+          <div class="md:col-span-3">
+            <span class="font-serifDisplay text-2xl sm:text-3xl text-amberGlow tracking-wider">${yr}</span>
+          </div>
+          <div class="md:col-span-9 space-y-5">
+            ${grouped[yr].map(entry => `
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pb-4 border-b border-hairline/40 last:border-b-0 last:pb-0">
+                <div class="text-sm sm:text-base text-parchment leading-relaxed">
+                  ${currentLang === 'zh' ? entry.titleZh : entry.titleEn}
+                </div>
+                <div class="text-xs tracking-[0.1em] text-mutedAsh shrink-0">
+                  ${currentLang === 'zh' ? entry.detailZh : entry.detailEn}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPress() {
+      const container = document.getElementById('pressContainer');
+      if (!container) return;
+
+      const dict = uiStrings[currentLang];
+      container.innerHTML = pressData.map(item => {
+        const outlet = currentLang === 'zh' ? item.outletZh : item.outletEn;
+        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+        const excerpt = currentLang === 'zh' ? item.excerptZh : item.excerptEn;
+        return `
+          <article class="rounded-2xl border border-hairline hover:border-amberGlow/55 bg-stageCard/95 p-6 sm:p-8 transition-all duration-300 shadow-xl">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2.5 max-w-3xl">
+                <div class="flex flex-wrap items-center gap-3 text-xs tracking-[0.16em] uppercase text-amberGlow">
+                  <span>${outlet}</span>
+                  <span class="text-hairline">•</span>
+                  <span class="text-mutedAsh">${item.date}</span>
+                </div>
+                <h3 class="font-serifDisplay text-xl sm:text-2xl text-parchment leading-snug">
+                  ${title}
+                </h3>
+                <p class="text-xs sm:text-sm text-mutedAsh leading-relaxed">
+                  ${excerpt}
+                </p>
+              </div>
+              <div class="shrink-0">
+                <a
+                  href="${escapeHtmlAttr(item.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amberGlow/60 bg-amberGlow/10 hover:bg-amberGlow text-tungsten hover:text-obsidian text-xs tracking-[0.14em] transition-all"
+                >
+                  <span>${dict.press_read_link}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openWorkModal(workId, galleryIdx = 0) {
+      const work = worksData.find(w => w.id === workId);
+      if (!work || work.noStatement) return;
+      activeGalleryIndex = galleryIdx;
+      const photos = getWorkPhotos(work);
+      const currentPhoto = photos[activeGalleryIndex] || photos[0];
+      const title = currentLang === 'zh' ? work.titleZh : work.titleEn;
+      const subTitle = currentLang === 'zh' ? work.titleEn : work.titleZh;
+      const venue = currentLang === 'zh' ? work.venueZh : work.venueEn;
+      const notes = currentLang === 'zh' ? work.notesZh : work.notesEn;
+
+      const modal = document.getElementById('workModal');
+      const content = document.getElementById('workModalContent');
+      content.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <div class="text-xs tracking-[0.2em] uppercase text-amberGlow mb-1">${work.year} ・ ${work.duration}</div>
+            <h3 class="font-serifDisplay text-2xl sm:text-3xl text-parchment">${title}</h3>
+            <div class="text-sm italic text-mutedAsh mt-0.5">${subTitle}</div>
+          </div>
+
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-hairline bg-obsidian">
+            <img src="${currentPhoto}" alt="${escapeHtmlAttr(title)}" class="w-full h-full object-cover" />
+            ${photos.length > 1 ? `
+              <button onclick="openWorkModal('${work.id}', ${(activeGalleryIndex - 1 + photos.length) % photos.length})" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian/80 border border-hairline text-parchment hover:border-amberGlow flex items-center justify-center cursor-pointer">‹</button>
+              <button onclick="openWorkModal('${work.id}', ${(activeGalleryIndex + 1) % photos.length})" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian/80 border border-hairline text-parchment hover:border-amberGlow flex items-center justify-center cursor-pointer">›</button>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-obsidian/85 border border-hairline text-[11px] text-tungsten">${activeGalleryIndex + 1} / ${photos.length}</div>
+            ` : ''}
+          </div>
+
+          ${photos.length > 1 ? `
+            <div class="flex flex-wrap gap-2">
+              ${photos.map((p, idx) => `
+                <button onclick="openWorkModal('${work.id}', ${idx})" class="w-16 h-11 rounded-lg overflow-hidden border ${idx === activeGalleryIndex ? 'border-amberGlow' : 'border-hairline opacity-65 hover:opacity-100'} cursor-pointer transition-all">
+                  <img src="${p}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="px-4 py-2 rounded-full border border-amberGlow/60 bg-amberGlow/10 hover:bg-amberGlow/20 text-xs text-tungsten cursor-pointer transition-colors">
+              <span>+ ${uiStrings[currentLang].upload_work_btn} (${photos.length}/${work.maxPhotos || 12})</span>
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleWorkPhotosUpload('${work.id}', event, ${work.maxPhotos || 12})" />
+            </label>
+            ${Array.isArray(customWorksPhotos[work.id]) && customWorksPhotos[work.id].length > 0 ? `
+              <button type="button" onclick="removeSingleWorkPhoto('${work.id}', ${activeGalleryIndex})" class="px-3.5 py-1.5 rounded-full border border-hairline hover:border-red-400/60 text-xs text-mutedAsh hover:text-red-300 transition-colors cursor-pointer">
+                ${currentLang === 'zh' ? '移除目前這張照片' : 'Remove Current Photo'}
+              </button>
+            ` : ''}
+          </div>
+
+          ${photos.length > 1 ? `
+            <div class="flex flex-wrap gap-2">
+              ${photos.map((p, idx) => `
+                <button onclick="openWorkModal('${work.id}', ${idx})" class="w-16 h-11 rounded-lg overflow-hidden border ${idx === activeGalleryIndex ? 'border-amberGlow' : 'border-hairline opacity-65 hover:opacity-100'} cursor-pointer transition-all">
+                  <img src="${p}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="space-y-3 text-sm leading-relaxed">
+            <div class="text-xs tracking-[0.14em] text-tungsten">${venue}</div>
+            ${notes ? `<p class="text-parchment/90 whitespace-pre-line">${notes}</p>` : ''}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWorkModal() {
+      const modal = document.getElementById('workModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeWorkModalOnBackdrop(e) {
+      if (e.target.id === 'workModal') {
+        closeWorkModal();
+      }
+    }
+
+    function renderPhotoManagerSlots() {
+      const container = document.getElementById('photoManagerSlots');
+      if (!container) return;
+      const portraitSrc = customPortraitDataUrl || 'https://placehold.co/600x800/15151A/E2B07E?text=Wen-Hsuan+Chen';
+      container.innerHTML = `
+        <div class="p-4 rounded-xl border border-hairline bg-stageCard flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="${portraitSrc}" alt="Portrait preview" class="w-14 h-14 rounded-lg object-cover border border-hairline shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm text-parchment truncate">${currentLang === 'zh' ? '個人形象照 Portrait' : 'Artist Portrait'}</div>
+              <div class="text-xs text-mutedAsh">${customPortraitDataUrl ? (currentLang === 'zh' ? '已套用自訂照片' : 'Custom photo active') : (currentLang === 'zh' ? '預設圖框' : 'Default frame')}</div>
+            </div>
+          </div>
+          <label class="px-3.5 py-2 rounded-full border border-amberGlow/60 bg-amberGlow/10 hover:bg-amberGlow/20 text-xs text-tungsten cursor-pointer shrink-0">
+            <span>${uiStrings[currentLang].upload_portrait_btn}</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
+          </label>
+        </div>
+        ${worksData.map(w => {
+          const photos = getWorkPhotos(w);
+          const customCount = Array.isArray(customWorksPhotos[w.id]) ? customWorksPhotos[w.id].length : 0;
+          const maxLimit = w.maxPhotos || 12;
+          const wTitle = currentLang === 'zh' ? w.titleZh : w.titleEn;
+          return `
+            <div class="p-4 rounded-xl border border-hairline bg-stageCard space-y-3">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <img src="${photos[0]}" alt="${escapeHtmlAttr(wTitle)}" class="w-16 h-12 rounded-lg object-cover border border-hairline shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-sm text-parchment truncate">${wTitle}</div>
+                    <div class="text-xs text-mutedAsh">${customCount > 0 ? `${customCount} / ${maxLimit}` : `0 / ${maxLimit}`} ${currentLang === 'zh' ? '張自訂劇照' : 'custom photo(s)'}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${customCount > 0 ? `
+                    <button type="button" onclick="clearWorkPhotos('${w.id}')" class="px-3 py-1.5 rounded-full border border-hairline hover:border-red-400/60 text-[11px] text-mutedAsh hover:text-red-300 cursor-pointer">
+                      ${currentLang === 'zh' ? '清除' : 'Clear'}
+                    </button>
+                  ` : ''}
+                  <label class="px-3.5 py-2 rounded-full border border-hairline hover:border-amberGlow text-xs text-parchment hover:text-tungsten cursor-pointer">
+                    <span>+ ${uiStrings[currentLang].upload_work_btn}</span>
+                    <input type="file" accept="image/*" multiple class="hidden" onchange="handleWorkPhotosUpload('${w.id}', event, ${maxLimit})" />
+                  </label>
+                </div>
+              </div>
+              ${customCount > 0 ? `
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-hairline/60">
+                  ${customWorksPhotos[w.id].map((imgSrc, pIdx) => `
+                    <div class="relative w-16 h-12 rounded-lg overflow-hidden border border-hairline group">
+                      <img src="${imgSrc}" alt="Photo ${pIdx + 1}" class="w-full h-full object-cover" />
+                      <button type="button" onclick="removeSingleWorkPhoto('${w.id}', ${pIdx})" title="${currentLang === 'zh' ? '移除此張' : 'Remove'}" class="absolute inset-0 bg-obsidian/75 opacity-0 group-hover:opacity-100 text-[10px] text-red-300 flex items-center justify-center transition-opacity cursor-pointer">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function openPhotoManager() {
+      renderPhotoManagerSlots();
+      const modal = document.getElementById('photoManagerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotoManager() {
+      const modal = document.getElementById('photoManagerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closePhotoManagerOnBackdrop(e) {
+      if (e.target.id === 'photoManagerModal') {
+        closePhotoManager();
+      }
+    }
+
+    // Snapshot of default values for reset & export
+    const contactInfo = {
+      email: 'vivi50332123@gmail.com',
+      igHandle: '@wenxuan20731',
+      igUrl: 'https://www.instagram.com/wenxuan20731/'
+    };
+
+    const defaultSnapshot = {
+      zh: JSON.parse(JSON.stringify(uiStrings.zh)),
+      en: JSON.parse(JSON.stringify(uiStrings.en)),
+      worksData: JSON.parse(JSON.stringify(worksData)),
+      cvData: JSON.parse(JSON.stringify(cvData)),
+      pressData: JSON.parse(JSON.stringify(pressData)),
+      contactInfo: JSON.parse(JSON.stringify(contactInfo))
+    };
+
+    function applyContactToDOM() {
+      const emailLink = document.getElementById('contactEmailLink');
+      const emailDisplay = document.getElementById('contactEmailDisplay');
+      const igLink = document.getElementById('contactIgLink');
+      const igDisplay = document.getElementById('contactIgDisplay');
+
+      const cleanHandle = (contactInfo.igHandle || '@wenxuan20731').trim();
+      const formattedHandle = cleanHandle.startsWith('@') ? cleanHandle : `@${cleanHandle}`;
+      const igUrl = (contactInfo.igUrl || '').trim() || `https://www.instagram.com/${formattedHandle.replace(/^@/, '')}/`;
+
+      if (emailLink) emailLink.href = `mailto:${contactInfo.email}`;
+      if (emailDisplay) emailDisplay.textContent = contactInfo.email;
+      if (igLink) igLink.href = igUrl;
+      if (igDisplay) igDisplay.textContent = formattedHandle;
+    }
+
+    function applyStaticTranslations() {
+      const dictionary = uiStrings[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dictionary[key]) {
+          el.textContent = dictionary[key];
+        }
+      });
+    }
+
+    function loadCustomContent() {
+      try {
+        if (window.__PRELOADED_ARTIST_CONTENT__) {
+          localStorage.removeItem(STORAGE_CONTENT_KEY);
+          delete window.__PRELOADED_ARTIST_CONTENT__;
+          return;
+        }
+        const raw = localStorage.getItem(STORAGE_CONTENT_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.zh) Object.assign(uiStrings.zh, parsed.zh);
+        if (parsed.en) Object.assign(uiStrings.en, parsed.en);
+        if (Array.isArray(parsed.worksData)) {
+          const filteredWorks = parsed.worksData.filter(
+            w => w && w.id !== 'echo-1' && w.id !== 'primordial-days' && !(w.titleZh || '').includes('回聲') && !(w.titleZh || '').includes('太初日子')
+          );
+          worksData.splice(0, worksData.length, ...filteredWorks);
+        }
+        if (Array.isArray(parsed.cvData)) {
+          const filteredCv = parsed.cvData.filter(
+            item => item && !(item.titleZh || '').includes('回聲') && !(item.titleZh || '').includes('太初日子') && !(item.titleEn || '').includes('Echo 1.0') && !(item.titleEn || '').includes('Primordial Days')
+          );
+          cvData.splice(0, cvData.length, ...filteredCv);
+        }
+        if (Array.isArray(parsed.pressData) && parsed.pressData.length > 0) {
+          pressData.splice(0, pressData.length, ...parsed.pressData);
+        }
+        if (parsed.contactInfo) {
+          Object.assign(contactInfo, parsed.contactInfo);
+        }
+      } catch (err) {
+        console.warn('Could not load custom content:', err);
+      }
+    }
+
+    function persistCustomContent() {
+      const payload = {
+        zh: uiStrings.zh,
+        en: uiStrings.en,
+        worksData,
+        cvData,
+        pressData,
+        contactInfo
+      };
+      try {
+        localStorage.setItem(STORAGE_CONTENT_KEY, JSON.stringify(payload));
+      } catch (err) {
+        console.warn('Could not save to localStorage:', err);
+      }
+    }
+
+    function openContentEditor() {
+      const modal = document.getElementById('contentEditorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      switchEditorTab(activeEditorTab);
+    }
+
+    function closeContentEditor() {
+      const modal = document.getElementById('contentEditorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeContentEditorOnBackdrop(e) {
+      if (e.target.id === 'contentEditorModal') {
+        closeContentEditor();
+      }
+    }
+
+    function switchEditorTab(tabName) {
+      activeEditorTab = tabName;
+      document.querySelectorAll('.ed-tab-btn').forEach(btn => {
+        if (btn.id === `edTab_${tabName}`) {
+          btn.classList.add('border-amberGlow', 'bg-amberGlow/15', 'text-tungsten');
+          btn.classList.remove('border-hairline', 'bg-stageCard', 'text-mutedAsh');
+        } else {
+          btn.classList.remove('border-amberGlow', 'bg-amberGlow/15', 'text-tungsten');
+          btn.classList.add('border-hairline', 'bg-stageCard', 'text-mutedAsh');
+        }
+      });
+
+      const body = document.getElementById('contentEditorBody');
+      if (tabName === 'bio') {
+        renderBioEditorForm(body);
+      } else if (tabName === 'works') {
+        renderWorksEditorForm(body);
+      } else if (tabName === 'cv') {
+        renderCvEditorForm(body);
+      } else if (tabName === 'press') {
+        renderPressEditorForm(body);
+      } else if (tabName === 'contact') {
+        renderContactEditorForm(body);
+      }
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderBioEditorForm(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-4 rounded-xl border border-hairline bg-stageCard space-y-3">
+            <div class="text-xs tracking-[0.18em] uppercase text-amberGlow font-medium">繁體中文 / Traditional Chinese</div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">主視覺引言 Hero Quote</label>
+              <textarea id="ed_zh_hero_quote" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.zh.hero_quote)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">簡介第一段 Bio Paragraph 1</label>
+              <textarea id="ed_zh_bio_p1" rows="3" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.zh.bio_p1)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">簡介第二段 Bio Paragraph 2</label>
+              <textarea id="ed_zh_bio_p2" rows="4" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.zh.bio_p2)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">簡介第三段 Bio Paragraph 3</label>
+              <textarea id="ed_zh_bio_p3" rows="4" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.zh.bio_p3)}</textarea>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-hairline bg-stageCard space-y-3">
+            <div class="text-xs tracking-[0.18em] uppercase text-tungsten font-medium">English</div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">Hero Quote</label>
+              <textarea id="ed_en_hero_quote" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.en.hero_quote)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">Bio Paragraph 1</label>
+              <textarea id="ed_en_bio_p1" rows="3" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.en.bio_p1)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">Bio Paragraph 2</label>
+              <textarea id="ed_en_bio_p2" rows="4" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.en.bio_p2)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">Bio Paragraph 3</label>
+              <textarea id="ed_en_bio_p3" rows="4" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(uiStrings.en.bio_p3)}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorksEditorForm(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          ${worksData.map((w, idx) => `
+            <div class="p-4 sm:p-5 rounded-xl border border-hairline bg-stageCard space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-hairline/70 pb-2">
+                <span class="text-xs tracking-[0.16em] uppercase text-amberGlow">#${idx + 1} ・ ${w.year}</span>
+                <label class="inline-flex items-center gap-2 text-xs text-parchment cursor-pointer">
+                  <input type="checkbox" id="ed_work_featured_${idx}" ${w.featured ? 'checked' : ''} class="accent-[#D49A5A]" />
+                  <span>焦點作品 Featured</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">作品名稱（中）</label>
+                  <input type="text" id="ed_work_titleZh_${idx}" value="${escapeHtmlAttr(w.titleZh)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">Work Title (EN)</label>
+                  <input type="text" id="ed_work_titleEn_${idx}" value="${escapeHtmlAttr(w.titleEn)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">演出平台／場地（中）</label>
+                  <input type="text" id="ed_work_venueZh_${idx}" value="${escapeHtmlAttr(w.venueZh)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">Venue / Platform (EN)</label>
+                  <input type="text" id="ed_work_venueEn_${idx}" value="${escapeHtmlAttr(w.venueEn)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">作品簡介（中）</label>
+                  <textarea id="ed_work_summaryZh_${idx}" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(w.summaryZh)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">Summary (EN)</label>
+                  <textarea id="ed_work_summaryEn_${idx}" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(w.summaryEn)}</textarea>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">彈窗創作論述（中）</label>
+                  <textarea id="ed_work_notesZh_${idx}" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(w.notesZh)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-xs text-mutedAsh mb-1">Modal Notes (EN)</label>
+                  <textarea id="ed_work_notesEn_${idx}" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(w.notesEn)}</textarea>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCvEditorForm(container) {
+      container.innerHTML = `
+        <div class="space-y-3" id="cvEditorRows">
+          ${cvData.map((item, idx) => `
+            <div class="p-4 rounded-xl border border-hairline bg-stageCard grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] text-mutedAsh mb-1">年份 Year</label>
+                <input type="text" id="ed_cv_year_${idx}" value="${escapeHtmlAttr(item.year)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-amberGlow focus:outline-none focus:border-amberGlow" />
+              </div>
+              <div class="sm:col-span-5 space-y-2">
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">經歷名稱（中）</label>
+                  <input type="text" id="ed_cv_titleZh_${idx}" value="${escapeHtmlAttr(item.titleZh)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">角色／備註（中）</label>
+                  <input type="text" id="ed_cv_detailZh_${idx}" value="${escapeHtmlAttr(item.detailZh)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-mutedAsh focus:outline-none focus:border-amberGlow" />
+                </div>
+              </div>
+              <div class="sm:col-span-5 space-y-2">
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">Title (EN)</label>
+                  <input type="text" id="ed_cv_titleEn_${idx}" value="${escapeHtmlAttr(item.titleEn)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">Role / Note (EN)</label>
+                  <input type="text" id="ed_cv_detailEn_${idx}" value="${escapeHtmlAttr(item.detailEn)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-mutedAsh focus:outline-none focus:border-amberGlow" />
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" onclick="addCvEntryFromEditor()" class="px-4 py-2 rounded-full border border-amberGlow/50 bg-amberGlow/10 text-xs text-tungsten hover:bg-amberGlow/20 transition-colors cursor-pointer">
+          + 新增一筆創作經歷 Add CV Entry
+        </button>
+      `;
+    }
+
+    function collectCurrentTabIntoState() {
+      if (activeEditorTab === 'bio') {
+        const zhQuote = document.getElementById('ed_zh_hero_quote');
+        if (zhQuote) {
+          uiStrings.zh.hero_quote = zhQuote.value;
+          uiStrings.zh.bio_p1 = document.getElementById('ed_zh_bio_p1').value;
+          uiStrings.zh.bio_p2 = document.getElementById('ed_zh_bio_p2').value;
+          uiStrings.zh.bio_p3 = document.getElementById('ed_zh_bio_p3').value;
+        }
+        const enQuote = document.getElementById('ed_en_hero_quote');
+        if (enQuote) {
+          uiStrings.en.hero_quote = enQuote.value;
+          uiStrings.en.bio_p1 = document.getElementById('ed_en_bio_p1').value;
+          uiStrings.en.bio_p2 = document.getElementById('ed_en_bio_p2').value;
+          uiStrings.en.bio_p3 = document.getElementById('ed_en_bio_p3').value;
+        }
+      } else if (activeEditorTab === 'works') {
+        worksData.forEach((w, idx) => {
+          const tZh = document.getElementById(`ed_work_titleZh_${idx}`);
+          if (!tZh) return;
+          w.titleZh = tZh.value;
+          w.titleEn = document.getElementById(`ed_work_titleEn_${idx}`).value;
+          w.venueZh = document.getElementById(`ed_work_venueZh_${idx}`).value;
+          w.venueEn = document.getElementById(`ed_work_venueEn_${idx}`).value;
+          w.summaryZh = document.getElementById(`ed_work_summaryZh_${idx}`).value;
+          w.summaryEn = document.getElementById(`ed_work_summaryEn_${idx}`).value;
+          w.notesZh = document.getElementById(`ed_work_notesZh_${idx}`).value;
+          w.notesEn = document.getElementById(`ed_work_notesEn_${idx}`).value;
+          w.featured = Boolean(document.getElementById(`ed_work_featured_${idx}`).checked);
+        });
+      } else if (activeEditorTab === 'cv') {
+        cvData.forEach((item, idx) => {
+          const yEl = document.getElementById(`ed_cv_year_${idx}`);
+          if (!yEl) return;
+          item.year = yEl.value;
+          item.titleZh = document.getElementById(`ed_cv_titleZh_${idx}`).value;
+          item.detailZh = document.getElementById(`ed_cv_detailZh_${idx}`).value;
+          item.titleEn = document.getElementById(`ed_cv_titleEn_${idx}`).value;
+          item.detailEn = document.getElementById(`ed_cv_detailEn_${idx}`).value;
+        });
+      } else if (activeEditorTab === 'press') {
+        pressData.forEach((item, idx) => {
+          const tZh = document.getElementById(`ed_press_titleZh_${idx}`);
+          if (!tZh) return;
+          item.outletZh = document.getElementById(`ed_press_outletZh_${idx}`).value;
+          item.outletEn = document.getElementById(`ed_press_outletEn_${idx}`).value;
+          item.date = document.getElementById(`ed_press_date_${idx}`).value;
+          item.titleZh = tZh.value;
+          item.titleEn = document.getElementById(`ed_press_titleEn_${idx}`).value;
+          item.excerptZh = document.getElementById(`ed_press_excerptZh_${idx}`).value;
+          item.excerptEn = document.getElementById(`ed_press_excerptEn_${idx}`).value;
+          item.url = document.getElementById(`ed_press_url_${idx}`).value;
+        });
+      } else if (activeEditorTab === 'contact') {
+        const emailInput = document.getElementById('ed_contact_email');
+        if (emailInput) {
+          contactInfo.email = emailInput.value.trim() || 'vivi50332123@gmail.com';
+          contactInfo.igHandle = document.getElementById('ed_contact_ig').value.trim() || '@wenxuan20731';
+          contactInfo.igUrl = document.getElementById('ed_contact_ig_url').value.trim();
+        }
+      }
+    }
+
+    function addCvEntryFromEditor() {
+      collectCurrentTabIntoState();
+      cvData.unshift({
+        year: '2026',
+        titleZh: '新創作經歷（中）',
+        titleEn: 'New Choreographic Presentation (EN)',
+        detailZh: '編舞暨演出',
+        detailEn: 'Choreographer & Performer'
+      });
+      renderCvEditorForm(document.getElementById('contentEditorBody'));
+    }
+
+    function renderPressEditorForm(container) {
+      container.innerHTML = `
+        <div class="space-y-4" id="pressEditorRows">
+          ${pressData.map((item, idx) => `
+            <div class="p-4 sm:p-5 rounded-xl border border-hairline bg-stageCard space-y-3">
+              <div class="flex items-center justify-between border-b border-hairline/70 pb-2">
+                <span class="text-xs tracking-[0.16em] uppercase text-amberGlow">報導 #${idx + 1}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">媒體名稱（中）</label>
+                  <input type="text" id="ed_press_outletZh_${idx}" value="${escapeHtmlAttr(item.outletZh)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">Outlet (EN)</label>
+                  <input type="text" id="ed_press_outletEn_${idx}" value="${escapeHtmlAttr(item.outletEn)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">報導日期 Date</label>
+                  <input type="text" id="ed_press_date_${idx}" value="${escapeHtmlAttr(item.date)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-amberGlow focus:outline-none focus:border-amberGlow" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">報導標題（中）</label>
+                  <input type="text" id="ed_press_titleZh_${idx}" value="${escapeHtmlAttr(item.titleZh)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">Title (EN)</label>
+                  <input type="text" id="ed_press_titleEn_${idx}" value="${escapeHtmlAttr(item.titleEn)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">報導摘要（中）</label>
+                  <textarea id="ed_press_excerptZh_${idx}" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(item.excerptZh)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-mutedAsh mb-1">Excerpt (EN)</label>
+                  <textarea id="ed_press_excerptEn_${idx}" rows="2" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-parchment focus:outline-none focus:border-amberGlow">${escapeHtmlAttr(item.excerptEn)}</textarea>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-mutedAsh mb-1">報導連結 URL</label>
+                <input type="url" id="ed_press_url_${idx}" value="${escapeHtmlAttr(item.url)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs text-tungsten focus:outline-none focus:border-amberGlow" />
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" onclick="addPressEntryFromEditor()" class="px-4 py-2 rounded-full border border-amberGlow/50 bg-amberGlow/10 text-xs text-tungsten hover:bg-amberGlow/20 transition-colors cursor-pointer">
+          + 新增一筆媒體報導 Add Press Item
+        </button>
+      `;
+    }
+
+    function addPressEntryFromEditor() {
+      collectCurrentTabIntoState();
+      pressData.unshift({
+        outletZh: '媒體名稱（中）',
+        outletEn: 'Media Outlet',
+        date: '2026',
+        titleZh: '新媒體報導標題',
+        titleEn: 'New Press Article Title',
+        excerptZh: '報導摘要說明...',
+        excerptEn: 'Article summary...',
+        url: 'https://'
+      });
+      renderPressEditorForm(document.getElementById('contentEditorBody'));
+    }
+
+    function renderContactEditorForm(container) {
+      container.innerHTML = `
+        <div class="p-4 sm:p-5 rounded-xl border border-hairline bg-stageCard space-y-4">
+          <div class="text-xs tracking-[0.18em] uppercase text-amberGlow font-medium">聯絡與社群帳號 / Contact & Social</div>
+          <div>
+            <label class="block text-xs text-mutedAsh mb-1">聯絡信箱 Email</label>
+            <input type="email" id="ed_contact_email" value="${escapeHtmlAttr(contactInfo.email)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">Instagram 帳號 Handle</label>
+              <input type="text" id="ed_contact_ig" value="${escapeHtmlAttr(contactInfo.igHandle)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow" />
+            </div>
+            <div>
+              <label class="block text-xs text-mutedAsh mb-1">Instagram 網址 URL (選填)</label>
+              <input type="url" id="ed_contact_ig_url" value="${escapeHtmlAttr(contactInfo.igUrl)}" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-hairline text-xs sm:text-sm text-parchment focus:outline-none focus:border-amberGlow" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveAndApplyContentEditor() {
+      collectCurrentTabIntoState();
+      persistCustomContent();
+      applyStaticTranslations();
+      applyContactToDOM();
+      renderBioKeywords();
+      renderWorks();
+      renderCV();
+      renderPress();
+      closeContentEditor();
+      showToast(currentLang === 'zh' ? '已儲存並套用所有內文修改！' : 'All content changes saved & applied!');
+    }
+
+    function resetAllCustomContent() {
+      localStorage.removeItem(STORAGE_CONTENT_KEY);
+      Object.assign(uiStrings.zh, JSON.parse(JSON.stringify(defaultSnapshot.zh)));
+      Object.assign(uiStrings.en, JSON.parse(JSON.stringify(defaultSnapshot.en)));
+      worksData.splice(0, worksData.length, ...JSON.parse(JSON.stringify(defaultSnapshot.worksData)));
+      cvData.splice(0, cvData.length, ...JSON.parse(JSON.stringify(defaultSnapshot.cvData)));
+      pressData.splice(0, pressData.length, ...JSON.parse(JSON.stringify(defaultSnapshot.pressData)));
+      Object.assign(contactInfo, JSON.parse(JSON.stringify(defaultSnapshot.contactInfo)));
+
+      applyStaticTranslations();
+      applyContactToDOM();
+      renderBioKeywords();
+      renderWorks();
+      renderCV();
+      renderPress();
+      switchEditorTab(activeEditorTab);
+      showToast(currentLang === 'zh' ? '已還原為預設內文！' : 'Reset to default content!');
+    }
+
+    function toggleBackupRestoreBox() {
+      const box = document.getElementById('backupRestoreBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function copyContentBackupJson() {
+      collectCurrentTabIntoState();
+      persistCustomContent();
+      const backupStr = JSON.stringify({
+        zh: uiStrings.zh,
+        en: uiStrings.en,
+        worksData,
+        cvData,
+        contactInfo
+      });
+      const tempArea = document.createElement('textarea');
+      tempArea.value = backupStr;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'zh' ? '已複製內文備份碼！可貼上保存或還原。' : 'Backup JSON copied to clipboard!');
+      } catch (err) {
+        showToast(currentLang === 'zh' ? '複製失敗，請手動選取。' : 'Copy failed.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function applyContentBackupJson() {
+      const inputEl = document.getElementById('backupRestoreInput');
+      if (!inputEl || !inputEl.value.trim()) return;
+      try {
+        const parsed = JSON.parse(inputEl.value.trim());
+        if (parsed.zh) Object.assign(uiStrings.zh, parsed.zh);
+        if (parsed.en) Object.assign(uiStrings.en, parsed.en);
+        if (Array.isArray(parsed.worksData)) {
+          worksData.splice(0, worksData.length, ...parsed.worksData);
+        }
+        if (Array.isArray(parsed.cvData)) {
+          cvData.splice(0, cvData.length, ...parsed.cvData);
+        }
+        if (parsed.contactInfo) {
+          Object.assign(contactInfo, parsed.contactInfo);
+        }
+        persistCustomContent();
+        applyStaticTranslations();
+        applyContactToDOM();
+        renderBioKeywords();
+        renderWorks();
+        renderCV();
+        switchEditorTab(activeEditorTab);
+        toggleBackupRestoreBox();
+        showToast(currentLang === 'zh' ? '已成功從備份碼還原所有內文！' : 'Content restored from backup!');
+      } catch (err) {
+        showToast(currentLang === 'zh' ? '備份碼格式不正確，請確認完整貼上。' : 'Invalid backup JSON format.');
+      }
+    }
+
+    function exportUpdatedHtml() {
+      collectCurrentTabIntoState();
+      persistCustomContent();
+      savePortraitStorage();
+      saveWorksPhotosStorage();
+
+      const serializedPayload = JSON.stringify({
+        zh: uiStrings.zh,
+        en: uiStrings.en,
+        worksData,
+        cvData,
+        pressData,
+        contactInfo
+      });
+      const serializedPortrait = JSON.stringify(customPortraitDataUrl || null);
+      const serializedWorksPhotos = JSON.stringify(customWorksPhotos || {});
+
+      const docClone = document.documentElement.cloneNode(true);
+      const editorModal = docClone.querySelector('#contentEditorModal');
+      if (editorModal) editorModal.classList.add('hidden');
+      const photoModal = docClone.querySelector('#photoManagerModal');
+      if (photoModal) photoModal.classList.add('hidden');
+      const workModal = docClone.querySelector('#workModal');
+      if (workModal) workModal.classList.add('hidden');
+
+      const allScripts = docClone.querySelectorAll('script');
+      const mainScript = allScripts[allScripts.length - 1];
+      if (mainScript) {
+        const injection = `\nwindow.__PRELOADED_ARTIST_CONTENT__ = ${serializedPayload};\nwindow.__PRELOADED_ARTIST_PORTRAIT__ = ${serializedPortrait};\nwindow.__PRELOADED_WORKS_PHOTOS__ = ${serializedWorksPhotos};\ntry { localStorage.setItem('${STORAGE_CONTENT_KEY}', JSON.stringify(window.__PRELOADED_ARTIST_CONTENT__)); } catch(e) {}\n`;
+        mainScript.textContent = mainScript.textContent.replace(
+          'loadCustomContent();',
+          `loadCustomContent();${injection}`
+        );
+      }
+
+      const htmlString = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'wen-hsuan-chen-portfolio.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(currentLang === 'zh' ? '已下載包含照片與內文的完整 HTML 檔案！' : 'Downloaded updated HTML file with photos & content!');
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeWorkModal();
+        closePhotoManager();
+        closeContentEditor();
+      }
+    });
+
+    // Bilingual Language Toggle
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+
+      // Update Toggle Button Highlight
+      const zhLabel = document.getElementById('langLabelZh');
+      const enLabel = document.getElementById('langLabelEn');
+      if (currentLang === 'zh') {
+        zhLabel.className = 'text-amberGlow font-medium';
+        enLabel.className = 'text-mutedAsh';
+      } else {
+        zhLabel.className = 'text-mutedAsh';
+        enLabel.className = 'text-amberGlow font-medium';
+      }
+
+      // Translate Static Text Elements
+      const dictionary = uiStrings[currentLang];
+      applyStaticTranslations();
+
+      // Update Inquiry Select Options
+      const selectEl = document.getElementById('inquiryTypeSelect');
+      selectEl.innerHTML = dictionary.inquiry_options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+
+      // Re-render Dynamic Sections
+      renderBioKeywords();
+      renderWorks();
+      renderCV();
+      renderPress();
+    }
+
+    // Copy Email Helper
+    function copyArtistEmail() {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = contactInfo.email;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'zh' ? `已複製信箱 ${contactInfo.email} 至剪貼簿！` : `Copied ${contactInfo.email} to clipboard!`);
+      } catch (err) {
+        showToast(contactInfo.email);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // One-Click Copy Bilingual Artist Bio (for Curators & Press)
+    function copyArtistBio() {
+      const bioText = `【陳玟萱 Wen-Hsuan Chen — 藝術家簡介 Artist Bio】
+
+[繁體中文]
+陳玟萱，現就讀於臺北市立大學舞蹈學系碩士班表演創作組，現為自由表演藝術工作者。林口／花蓮人，曾與許芳宜、董怡芬、長弓舞蹈劇場、三十舞蹈劇場、創造焦點、李秀芬、郭爵愷、嚴婕瑄等藝術家與團隊合作，涉足當代舞、跨領域展演與實驗性影像；2024年亦以駐節微型藝術家身份參與法國國家編舞中心（CND）舉辦之 Camping Paris。自身創作長期關注「自我認同」、「兒童性暴力」、「身體與記憶」及「日常文化規範」等議題，期望透過身體作為載體，提出對社會的提問與回應。
+
+[English]
+Wen-Hsuan Chen is an independent performing artist currently pursuing an MFA in Choreography & Performance at University of Taipei (BA in Dance, Major in Choreography). Originally from Linkou and Hualien, Taiwan, she has collaborated with Fang-Yi Sheu, Yi-Fen Tung, Chang Dance Theatre, SunShier Dance Theatre, Eye Catching Circus, Hsiu-Fen Lee, Chueh-Kai Kuo, and Chieh-Hsuan Yen across contemporary dance, interdisciplinary performance, and experimental film. In 2024, she participated in Camping Paris at Centre National de la Danse (CN D) in France as a micro-residency artist. Her choreographic practice focuses on self-identity, child sexual violence, body and memory, and everyday cultural norms—using the body as a vessel to question and respond to society.`;
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = bioText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(uiStrings[currentLang].toast_copied);
+      } catch (err) {
+        showToast('Copy failed. Please select text manually.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Handle Contact Inquiry Form Submission (Opens mailto to configured email)
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.querySelector('input[type="text"]').value.trim();
+      const senderEmail = form.querySelector('input[type="email"]').value.trim();
+      const inquiryType = document.getElementById('inquiryTypeSelect').value;
+      const message = form.querySelector('textarea').value.trim();
+
+      const subject = encodeURIComponent(`[Website Inquiry] ${inquiryType} - ${name}`);
+      const body = encodeURIComponent(`Name / Organization: ${name}\nEmail: ${senderEmail}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:${contactInfo.email}?subject=${subject}&body=${body}`;
+
+      form.reset();
+      showToast(uiStrings[currentLang].toast_sent);
+    }
+
+    // Toast Notification Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+        banner.classList.remove('translate-y-0', 'opacity-100');
+      }, 3600);
+    }
+
+    // Mobile Menu Controls
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // Ambient Cursor Spotlight Tracking
+    document.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+    });
+
+    // Intersection Observer for Smooth Scroll Reveals
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // Initialize Page on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCustomContent();
+      loadStoredPhotos();
+      applyStaticTranslations();
+      applyContactToDOM();
+      const selectEl = document.getElementById('inquiryTypeSelect');
+      selectEl.innerHTML = uiStrings.zh.inquiry_options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+      renderBioKeywords();
+      renderWorks();
+      renderCV();
+      renderPress();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
